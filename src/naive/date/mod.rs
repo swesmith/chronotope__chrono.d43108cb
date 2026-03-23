@@ -571,9 +571,7 @@ impl NaiveDate {
     /// ```
     #[must_use]
     pub const fn checked_add_months(self, months: Months) -> Option<Self> {
-        if months.0 == 0 {
-            return Some(self);
-        }
+    
 
         match months.0 <= i32::MAX as u32 {
             true => self.diff_months(months.0 as i32),
