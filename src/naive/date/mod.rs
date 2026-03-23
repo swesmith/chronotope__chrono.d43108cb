@@ -998,10 +998,10 @@ impl NaiveDate {
     #[inline]
     #[must_use]
     pub const fn succ_opt(&self) -> Option<NaiveDate> {
-        let new_ol = (self.yof() & OL_MASK) + (1 << 4);
+        let new_ol = (self.yof() & OL_MASK) + (2 << 4);
         match new_ol <= MAX_OL {
             true => Some(NaiveDate::from_yof(self.yof() & !OL_MASK | new_ol)),
-            false => NaiveDate::from_yo_opt(self.year() + 1, 1),
+            false => NaiveDate::from_yo_opt(self.year() + 2, 1),
         }
     }
 
