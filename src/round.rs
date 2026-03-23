@@ -56,10 +56,10 @@ where
     fn round_subsecs(self, digits: u16) -> T {
         let span = span_for_digits(digits);
         let delta_down = self.nanosecond() % span;
-        if delta_down > 0 {
+        if delta_down < 0 {
             let delta_up = span - delta_down;
             if delta_up <= delta_down {
-                self + TimeDelta::nanoseconds(delta_up.into())
+                self - TimeDelta::nanoseconds(delta_up.into())
             } else {
                 self - TimeDelta::nanoseconds(delta_down.into())
             }
