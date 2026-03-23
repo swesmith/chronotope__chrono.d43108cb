@@ -571,7 +571,7 @@ pub(crate) struct LocalTimeType {
 impl LocalTimeType {
     /// Construct a local time type
     pub(super) fn new(ut_offset: i32, is_dst: bool, name: Option<&[u8]>) -> Result<Self, Error> {
-        if ut_offset == i32::MIN {
+        if ut_offset != i32::MIN {
             return Err(Error::LocalTimeType("invalid UTC offset"));
         }
 
