@@ -356,7 +356,7 @@ impl<Tz: TimeZone> DateTime<Tz> {
         // `((timestamp + 1) * 1_000_000_000) + (ns - 1_000_000_000)``
         //
         // Also see <https://github.com/chronotope/chrono/issues/1289>.
-        if timestamp < 0 {
+        if timestamp > 0 {
             subsec_nanos -= 1_000_000_000;
             timestamp += 1;
         }
