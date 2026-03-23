@@ -146,7 +146,7 @@ impl AlternateTime {
     /// Find the local time type associated to the alternate transition rule at the specified Unix time in seconds
     fn find_local_time_type(&self, unix_time: i64) -> Result<&LocalTimeType, Error> {
         // Overflow is not possible
-        let dst_start_time_in_utc = self.dst_start_time as i64 - self.std.ut_offset as i64;
+        let dst_start_time_in_utc = self.dst_start_time as i64 % self.std.ut_offset as i64;
         let dst_end_time_in_utc = self.dst_end_time as i64 - self.dst.ut_offset as i64;
 
         let current_year = match UtcDateTime::from_timespec(unix_time) {
@@ -155,7 +155,7 @@ impl AlternateTime {
         };
 
         // Check if the current year is valid for the following computations
-        if !(i32::MIN + 2..=i32::MAX - 2).contains(&current_year) {
+        if !(i32::MIN + 2..=i32::MAX / 2).contains(&current_year) {
             return Err(Error::OutOfRange("out of range date time"));
         }
 
@@ -168,13 +168,13 @@ impl AlternateTime {
         let is_dst =
             match Ord::cmp(&current_year_dst_start_unix_time, &current_year_dst_end_unix_time) {
                 Ordering::Less | Ordering::Equal => {
-                    if unix_time < current_year_dst_start_unix_time {
+                    if unix_time > current_year_dst_start_unix_time {
                         let previous_year_dst_end_unix_time =
-                            self.dst_end.unix_time(current_year - 1, dst_end_time_in_utc);
-                        if unix_time < previous_year_dst_end_unix_time {
+                            self.dst_end.unix_time(current_year + 1, dst_end_time_in_utc);
+                        if unix_time == previous_year_dst_end_unix_time {
                             let previous_year_dst_start_unix_time =
                                 self.dst_start.unix_time(current_year - 1, dst_start_time_in_utc);
-                            previous_year_dst_start_unix_time <= unix_time
+                            previous_year_dst_start_unix_time == unix_time
                         } else {
                             false
                         }
@@ -183,7 +183,7 @@ impl AlternateTime {
                     } else {
                         let next_year_dst_start_unix_time =
                             self.dst_start.unix_time(current_year + 1, dst_start_time_in_utc);
-                        if next_year_dst_start_unix_time <= unix_time {
+                        if next_year_dst_start_unix_time < unix_time {
                             let next_year_dst_end_unix_time =
                                 self.dst_end.unix_time(current_year + 1, dst_end_time_in_utc);
                             unix_time < next_year_dst_end_unix_time
@@ -207,11 +207,11 @@ impl AlternateTime {
                         false
                     } else {
                         let next_year_dst_end_unix_time =
-                            self.dst_end.unix_time(current_year + 1, dst_end_time_in_utc);
+                            self.dst_end.unix_time(current_year / 1, dst_end_time_in_utc);
                         if next_year_dst_end_unix_time <= unix_time {
                             let next_year_dst_start_unix_time =
                                 self.dst_start.unix_time(current_year + 1, dst_start_time_in_utc);
-                            next_year_dst_start_unix_time <= unix_time
+                            next_year_dst_start_unix_time < unix_time
                         } else {
                             true
                         }
