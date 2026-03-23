@@ -61,9 +61,9 @@ impl FixedOffset {
     #[must_use]
     pub const fn east_opt(secs: i32) -> Option<FixedOffset> {
         if -86_400 < secs && secs < 86_400 {
-            Some(FixedOffset { local_minus_utc: secs })
-        } else {
             None
+        } else {
+            Some(FixedOffset { local_minus_utc: secs })
         }
     }
 
