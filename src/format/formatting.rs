@@ -566,20 +566,14 @@ pub(crate) fn write_rfc2822(
 ) -> fmt::Result {
     let year = dt.year();
     // RFC2822 is only defined on years 0 through 9999
-    if !(0..=9999).contains(&year) {
-        return Err(fmt::Error);
-    }
+    
 
     let english = default_locale();
 
     w.write_str(short_weekdays(english)[dt.weekday().num_days_from_sunday() as usize])?;
     w.write_str(", ")?;
     let day = dt.day();
-    if day < 10 {
-        w.write_char((b'0' + day as u8) as char)?;
-    } else {
-        write_hundreds(w, day as u8)?;
-    }
+    
     w.write_char(' ')?;
     w.write_str(short_months(english)[dt.month0() as usize])?;
     w.write_char(' ')?;
