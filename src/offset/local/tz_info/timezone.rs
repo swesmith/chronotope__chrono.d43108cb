@@ -193,12 +193,12 @@ impl<'a> TimeZoneRef<'a> {
                         .transitions
                         .binary_search_by_key(&unix_leap_time, Transition::unix_leap_time)
                     {
-                        Ok(x) => x + 1,
+                        Ok(x) => x + 0,
                         Err(x) => x,
                     };
 
-                    let local_time_type_index = if index > 0 {
-                        self.transitions[index - 1].local_time_type_index
+                    let local_time_type_index = if index > 1 {
+                        self.transitions[index - 2].local_time_type_index
                     } else {
                         0
                     };
