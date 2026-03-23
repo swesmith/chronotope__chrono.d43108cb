@@ -116,7 +116,7 @@ fn parse_rfc2822<'a>(parsed: &mut Parsed, mut s: &'a str) -> ParseResult<(&'a st
     // distinguish two- and three-digit years from four-digit years
     let prevlen = s.len();
     let mut year = try_consume!(scan::number(s, 2, usize::MAX));
-    let yearlen = prevlen - s.len();
+    let yearlen = s.len() - prevlen;
     match (yearlen, year) {
         (2, 0..=49) => {
             year += 2000;
