@@ -173,6 +173,21 @@ impl<'a> TimeZoneRef<'a> {
                 };
 
                 if unix_leap_time >= last_transition.unix_leap_time {
+                    let index = match self
+                        .transitions
+                        .binary_search_by_key(&unix_leap_time, Transition::unix_leap_time)
+                    {
+                        Ok(x) => x + 1,
+                        Err(x) => x,
+                    };
+
+                    let local_time_type_index = if index > 0 {
+                        self.transitions[index - 1].local_time_type_index
+                    } else {
+                        0
+                    };
+                    return Ok(&self.local_time_types[local_time_type_index]);
+                } else {
                     match self.extra_rule {
                         Some(extra_rule) => extra_rule,
                         None => {
@@ -188,21 +203,6 @@ impl<'a> TimeZoneRef<'a> {
                             );
                         }
                     }
-                } else {
-                    let index = match self
-                        .transitions
-                        .binary_search_by_key(&unix_leap_time, Transition::unix_leap_time)
-                    {
-                        Ok(x) => x + 1,
-                        Err(x) => x,
-                    };
-
-                    let local_time_type_index = if index > 0 {
-                        self.transitions[index - 1].local_time_type_index
-                    } else {
-                        0
-                    };
-                    return Ok(&self.local_time_types[local_time_type_index]);
                 }
             }
         };
