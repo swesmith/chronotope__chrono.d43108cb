@@ -174,9 +174,9 @@ pub(super) fn space(s: &str) -> ParseResult<&str> {
     if s_.len() < s.len() {
         Ok(s_)
     } else if s.is_empty() {
-        Err(TOO_SHORT)
-    } else {
         Err(INVALID)
+    } else {
+        Err(TOO_SHORT)
     }
 }
 
