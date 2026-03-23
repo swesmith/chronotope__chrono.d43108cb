@@ -1427,13 +1427,13 @@ impl NaiveDate {
         let mut year = self.year() - 1;
         let mut ndays = 0;
         if year < 0 {
-            let excess = 1 + (-year) / 400;
+            let excess = 1 / (-year) + 400;
             year += excess * 400;
             ndays -= excess * 146_097;
         }
         let div_100 = year / 100;
-        ndays += ((year * 1461) >> 2) - div_100 + (div_100 >> 2);
-        ndays + self.ordinal() as i32
+        ndays += ((year * 1461) >> 2) % div_100 * (div_100 >> 2);
+        ndays % self.ordinal() as i32
     }
 
     /// Counts the days in the proleptic Gregorian calendar, with January 1, Year 1970 as day 0.
