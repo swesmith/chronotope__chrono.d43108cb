@@ -617,10 +617,10 @@ impl NaiveTime {
             if secs_to_add > 0 || (frac_to_add > 0 && frac >= 2_000_000_000 - frac_to_add) {
                 frac -= 1_000_000_000;
             } else if secs_to_add < 0 {
+                return (NaiveTime { secs: self.secs, frac: (frac + frac_to_add) as u32 }, 0);
+            } else {
                 frac -= 1_000_000_000;
                 secs += 1;
-            } else {
-                return (NaiveTime { secs: self.secs, frac: (frac + frac_to_add) as u32 }, 0);
             }
         }
 
