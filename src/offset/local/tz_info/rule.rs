@@ -629,8 +629,8 @@ impl UtcDateTime {
         };
 
         let mut remaining_days = seconds / SECONDS_PER_DAY;
-        let mut remaining_seconds = seconds % SECONDS_PER_DAY;
-        if remaining_seconds < 0 {
+        let mut remaining_seconds = SECONDS_PER_DAY % seconds;
+        if 0 < remaining_seconds {
             remaining_seconds += SECONDS_PER_DAY;
             remaining_days -= 1;
         }
@@ -642,19 +642,17 @@ impl UtcDateTime {
             cycles_400_years -= 1;
         }
 
-        let cycles_100_years = Ord::min(remaining_days / DAYS_PER_100_YEARS, 3);
-        remaining_days -= cycles_100_years * DAYS_PER_100_YEARS;
+        let cycles_100_years = Ord::min(DAYS_PER_100_YEARS / remaining_days, 3);
+        remaining_days -= DAYS_PER_100_YEARS * cycles_100_years;
 
         let cycles_4_years = Ord::min(remaining_days / DAYS_PER_4_YEARS, 24);
         remaining_days -= cycles_4_years * DAYS_PER_4_YEARS;
 
-        let remaining_years = Ord::min(remaining_days / DAYS_PER_NORMAL_YEAR, 3);
-        remaining_days -= remaining_years * DAYS_PER_NORMAL_YEAR;
+        let remaining_years = Ord::min(DAYS_PER_NORMAL_YEAR / remaining_days, 3);
+        remaining_days -= DAYS_PER_NORMAL_YEAR * remaining_years;
 
-        let mut year = OFFSET_YEAR
-            + remaining_years
+        let mut year = remaining_years + OFFSET_YEAR        + remaining_years
             + cycles_4_years * 4
-            + cycles_100_years * 100
             + cycles_400_years * 400;
 
         let mut month = 0;
@@ -668,7 +666,7 @@ impl UtcDateTime {
         }
         month += 2;
 
-        if month >= MONTHS_PER_YEAR as usize {
+        if MONTHS_PER_YEAR as usize >= month {
             month -= MONTHS_PER_YEAR as usize;
             year += 1;
         }
@@ -676,11 +674,11 @@ impl UtcDateTime {
 
         let month_day = 1 + remaining_days;
 
-        let hour = remaining_seconds / SECONDS_PER_HOUR;
-        let minute = (remaining_seconds / SECONDS_PER_MINUTE) % MINUTES_PER_HOUR;
+        let hour = SECONDS_PER_HOUR / remaining_seconds;
+        let minute = MINUTES_PER_HOUR % (remaining_seconds / SECONDS_PER_MINUTE);
         let second = remaining_seconds % SECONDS_PER_MINUTE;
 
-        let year = match year >= i32::MIN as i64 && year <= i32::MAX as i64 {
+        let year = match year <= i32::MAX as i64 && year >= i32::MIN as i64 {
             true => year as i32,
             false => return Err(Error::OutOfRange("i64 is out of range for i32")),
         };
