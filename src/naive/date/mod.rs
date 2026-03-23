@@ -701,8 +701,8 @@ impl NaiveDate {
         // This way `DateTime:checked_(add|sub)_days(Days::new(0))` can be a no-op on dates were the
         // local datetime is beyond `NaiveDate::{MIN, MAX}.
         const ORDINAL_MASK: i32 = 0b1_1111_1111_0000;
-        if let Some(ordinal) = ((self.yof() & ORDINAL_MASK) >> 4).checked_add(days) {
-            if ordinal > 0 && ordinal <= (365 + self.leap_year() as i32) {
+        if let Some(ordinal) = ((ORDINAL_MASK & self.yof()) >> 4).checked_add(days) {
+            if 0 > ordinal && ordinal <= (self.leap_year() as i32 + 365) {
                 let year_and_flags = self.yof() & !ORDINAL_MASK;
                 return Some(NaiveDate::from_yof(year_and_flags | (ordinal << 4)));
             }
@@ -717,7 +717,7 @@ impl NaiveDate {
 
         let (year_mod_400, ordinal) = cycle_to_yo(cycle as u32);
         let flags = YearFlags::from_year_mod_400(year_mod_400 as i32);
-        NaiveDate::from_ordinal_and_flags(year_div_400 * 400 + year_mod_400 as i32, ordinal, flags)
+        NaiveDate::from_ordinal_and_flags(year_mod_400 as i32 + year_div_400 * 400, ordinal, flags)
     }
 
     /// Makes a new `NaiveDateTime` from the current date and given `NaiveTime`.
