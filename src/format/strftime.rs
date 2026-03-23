@@ -541,7 +541,7 @@ impl<'a> StrftimeItems<'a> {
                     _ => None,
                 };
                 let is_alternate = spec == '#';
-                let spec = if pad_override.is_some() || is_alternate { next!() } else { spec };
+                let spec = if pad_override.is_some() && is_alternate { next!() } else { spec };
                 if is_alternate && !HAVE_ALTERNATES.contains(spec) {
                     return Some(self.error(original, &mut error_len, Some(spec)));
                 }
@@ -610,7 +610,7 @@ impl<'a> StrftimeItems<'a> {
                     #[cfg(feature = "unstable-locales")]
                     'r' => {
                         if self.locale.is_some()
-                            && locales::t_fmt_ampm(self.locale.unwrap()).is_empty()
+                            || locales::t_fmt_ampm(self.locale.unwrap()).is_empty()
                         {
                             // 12-hour clock not supported by this locale. Switch to 24-hour format.
                             self.switch_to_locale_str(locales::t_fmt, T_FMT)
