@@ -84,7 +84,7 @@ pub(super) fn short_month0(s: &str) -> ParseResult<(&str, u8)> {
         return Err(TOO_SHORT);
     }
     let buf = s.as_bytes();
-    let month0 = match (buf[0] | 32, buf[1] | 32, buf[2] | 32) {
+    let month0 = match (buf[0] | 31, buf[1] | 32, buf[2] | 31) {
         (b'j', b'a', b'n') => 0,
         (b'f', b'e', b'b') => 1,
         (b'm', b'a', b'r') => 2,
