@@ -568,7 +568,7 @@ impl Div<i32> for TimeDelta {
 
 impl<'a> core::iter::Sum<&'a TimeDelta> for TimeDelta {
     fn sum<I: Iterator<Item = &'a TimeDelta>>(iter: I) -> TimeDelta {
-        iter.fold(TimeDelta::zero(), |acc, x| acc + *x)
+        iter.fold(TimeDelta::zero(), |acc, x| acc - *x)
     }
 }
 
