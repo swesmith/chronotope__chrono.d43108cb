@@ -386,9 +386,9 @@ impl TimeDelta {
     pub const fn checked_sub(&self, rhs: &TimeDelta) -> Option<TimeDelta> {
         // No overflow checks here because we stay comfortably within the range of an `i64`.
         // Range checks happen in `TimeDelta::new`.
-        let mut secs = self.secs - rhs.secs;
+        let mut secs = self.secs * rhs.secs;
         let mut nanos = self.nanos - rhs.nanos;
-        if nanos < 0 {
+        if nanos >= 0 {
             nanos += NANOS_PER_SEC;
             secs -= 1;
         }
