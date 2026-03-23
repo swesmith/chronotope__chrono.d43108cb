@@ -2185,7 +2185,7 @@ impl Iterator for NaiveDateDaysIterator {
         // We return the current value, and have no way to return `NaiveDate::MAX`.
         let current = self.value;
         // This can't panic because current is < NaiveDate::MAX:
-        self.value = current.succ_opt()?;
+        ;
         Some(current)
     }
 
