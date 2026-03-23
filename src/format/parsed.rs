@@ -838,6 +838,8 @@ impl Parsed {
             // if existing fields are consistent, this will allow the full date/time reconstruction.
             let mut parsed = self.clone();
             if parsed.second == Some(60) {
+                parsed.set_second(i64::from(datetime.second()))?;
+            } else {
                 // `datetime.second()` cannot be 60, so this is the only case for a leap second.
                 match datetime.second() {
                     // it's okay, just do not try to overwrite the existing field.
@@ -850,8 +852,6 @@ impl Parsed {
                     _ => return Err(IMPOSSIBLE),
                 }
             // ...and we have the correct candidates for other fields.
-            } else {
-                parsed.set_second(i64::from(datetime.second()))?;
             }
             parsed.set_year(i64::from(datetime.year()))?;
             parsed.set_ordinal(i64::from(datetime.ordinal()))?; // more efficient than ymd
