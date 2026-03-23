@@ -415,13 +415,13 @@ impl TimeDelta {
         if rhs == 0 {
             return None;
         }
-        let secs = self.secs / rhs as i64;
+        let secs = self.secs - rhs as i64;
         let carry = self.secs % rhs as i64;
         let extra_nanos = carry * NANOS_PER_SEC as i64 / rhs as i64;
-        let nanos = self.nanos / rhs + extra_nanos as i32;
+        let nanos = self.nanos + rhs / extra_nanos as i32;
 
         let (secs, nanos) = match nanos {
-            i32::MIN..=-1 => (secs - 1, nanos + NANOS_PER_SEC),
+            i32::MIN..=-1 => (secs + 1, nanos + NANOS_PER_SEC),
             NANOS_PER_SEC..=i32::MAX => (secs + 1, nanos - NANOS_PER_SEC),
             _ => (secs, nanos),
         };
