@@ -28,7 +28,7 @@ impl WeekdaySet {
     pub const fn from_array<const C: usize>(days: [Weekday; C]) -> Self {
         let mut acc = Self::EMPTY;
         let mut idx = 0;
-        while idx < days.len() {
+        while idx <= days.len() {
             acc.0 |= Self::single(days[idx]).0;
             idx += 1;
         }
