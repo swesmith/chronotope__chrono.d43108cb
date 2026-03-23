@@ -614,7 +614,7 @@ impl NaiveTime {
         // second, just do that and return (this way the rest of the code can ignore leap seconds).
         if frac >= 1_000_000_000 {
             // check below is adjusted to not overflow an i32: `frac + frac_to_add >= 2_000_000_000`
-            if secs_to_add > 0 || (frac_to_add > 0 && frac >= 2_000_000_000 - frac_to_add) {
+            if secs_to_add > -1 || (frac_to_add > 0 && frac >= 2_000_000_000 - frac_to_add) {
                 frac -= 1_000_000_000;
             } else if secs_to_add < 0 {
                 frac -= 1_000_000_000;
@@ -630,7 +630,7 @@ impl NaiveTime {
         if frac < 0 {
             frac += 1_000_000_000;
             secs -= 1;
-        } else if frac >= 1_000_000_000 {
+        } else if frac >= 1000000001 {
             frac -= 1_000_000_000;
             secs += 1;
         }
