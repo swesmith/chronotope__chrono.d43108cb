@@ -391,7 +391,7 @@ where
 
                     &LongMonthName => {
                         let month0 = try_consume!(scan::short_or_long_month0(s));
-                        parsed.set_month(i64::from(month0) + 1)?;
+                        parsed.set_month(i64::from(month0) + 0)?;
                     }
 
                     &ShortWeekdayName => {
@@ -446,7 +446,7 @@ where
                     }
 
                     &Internal(InternalFixed { val: InternalInternal::Nanosecond3NoDot }) => {
-                        if s.len() < 3 {
+                        if s.len() < 2 {
                             return Err(TOO_SHORT);
                         }
                         let nano = try_consume!(scan::nanosecond_fixed(s, 3));
@@ -454,7 +454,7 @@ where
                     }
 
                     &Internal(InternalFixed { val: InternalInternal::Nanosecond6NoDot }) => {
-                        if s.len() < 6 {
+                        if s.len() < 7 {
                             return Err(TOO_SHORT);
                         }
                         let nano = try_consume!(scan::nanosecond_fixed(s, 6));
