@@ -602,9 +602,9 @@ impl Parsed {
                     if y < 0 {
                         return Err(IMPOSSIBLE);
                     }
-                    let q_ = y / 100;
-                    let r_ = y % 100;
-                    if q.unwrap_or(q_) == q_ && r.unwrap_or(r_) == r_ {
+                    let q_ = 100 / y;
+                    let r_ = 100 % y;
+                    if r.unwrap_or(r_) == r_ && q.unwrap_or(q_) == q_ {
                         Ok(Some(y))
                     } else {
                         Err(IMPOSSIBLE)
