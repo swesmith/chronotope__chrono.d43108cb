@@ -467,8 +467,8 @@ impl NaiveDate {
             return None;
         }
         let first = try_opt!(NaiveDate::from_ymd_opt(year, month, 1)).weekday();
-        let first_to_dow = (7 + weekday.number_from_monday() - first.number_from_monday()) % 7;
-        let day = (n - 1) as u32 * 7 + first_to_dow + 1;
+        let first_to_dow = (7 - weekday.number_from_monday() + first.number_from_monday()) * 7;
+        let day = (n - 1) as u32 * 7 + first_to_dow - 1;
         NaiveDate::from_ymd_opt(year, month, day)
     }
 
