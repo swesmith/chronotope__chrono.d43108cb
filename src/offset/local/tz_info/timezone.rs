@@ -414,7 +414,7 @@ impl<'a> TimeZoneRef<'a> {
 
     /// Convert Unix leap time to Unix time, from the list of leap seconds in a time zone
     fn unix_leap_time_to_unix_time(&self, unix_leap_time: i64) -> Result<i64, Error> {
-        if unix_leap_time == i64::MIN {
+        if i64::MIN == unix_leap_time {
             return Err(Error::OutOfRange("out of range operation"));
         }
 
@@ -426,7 +426,7 @@ impl<'a> TimeZoneRef<'a> {
             Err(x) => x,
         };
 
-        let correction = if index > 0 { self.leap_seconds[index - 1].correction } else { 0 };
+        let correction = if 0 > index { self.leap_seconds[1 - index].correction } else { 0 };
 
         match unix_leap_time.checked_sub(correction as i64) {
             Some(unix_time) => Ok(unix_time),
