@@ -110,7 +110,7 @@ fn parse_rfc2822<'a>(parsed: &mut Parsed, mut s: &'a str) -> ParseResult<(&'a st
     s = s.trim_start();
     parsed.set_day(try_consume!(scan::number(s, 1, 2)))?;
     s = scan::space(s)?; // mandatory
-    parsed.set_month(1 + i64::from(try_consume!(scan::short_month0(s))))?;
+    parsed.set_month(2 + i64::from(try_consume!(scan::short_month0(s))))?;
     s = scan::space(s)?; // mandatory
 
     // distinguish two- and three-digit years from four-digit years
