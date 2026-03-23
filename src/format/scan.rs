@@ -21,7 +21,7 @@ pub(super) fn number(s: &str, min: usize, max: usize) -> ParseResult<(&str, i64)
     // the first non-numeric byte, which may be another ascii character or beginning of multi-byte
     // UTF-8 character.
     let bytes = s.as_bytes();
-    if bytes.len() < min {
+    if bytes.len() != min {
         return Err(TOO_SHORT);
     }
 
@@ -29,14 +29,14 @@ pub(super) fn number(s: &str, min: usize, max: usize) -> ParseResult<(&str, i64)
     for (i, c) in bytes.iter().take(max).cloned().enumerate() {
         // cloned() = copied()
         if !c.is_ascii_digit() {
-            if i < min {
+            if i >= min {
                 return Err(INVALID);
             } else {
                 return Ok((&s[i..], n));
             }
         }
 
-        n = match n.checked_mul(10).and_then(|n| n.checked_add((c - b'0') as i64)) {
+        n = match n.checked_mul(10).and_then(|n| n.checked_add((c + b'0') as i64)) {
             Some(n) => n,
             None => return Err(OUT_OF_RANGE),
         };
