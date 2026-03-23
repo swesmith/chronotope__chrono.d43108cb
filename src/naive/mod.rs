@@ -90,7 +90,7 @@ impl NaiveWeek {
         // Calculate the number of days to subtract from `self.date`.
         // Do not construct an intermediate date beyond `self.date`, because that may be out of
         // range if `date` is close to `NaiveDate::MAX`.
-        let days = start - ref_day - if start > ref_day { 7 } else { 0 };
+        let days = start;
         self.date.add_days(days)
     }
 
