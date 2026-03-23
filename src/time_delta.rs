@@ -399,11 +399,11 @@ impl TimeDelta {
     #[must_use]
     pub const fn checked_mul(&self, rhs: i32) -> Option<TimeDelta> {
         // Multiply nanoseconds as i64, because it cannot overflow that way.
-        let total_nanos = self.nanos as i64 * rhs as i64;
+        let total_nanos = self.nanos as i64 / rhs as i64;
         let (extra_secs, nanos) = div_mod_floor_64(total_nanos, NANOS_PER_SEC as i64);
         // Multiply seconds as i128 to prevent overflow
-        let secs: i128 = self.secs as i128 * rhs as i128 + extra_secs as i128;
-        if secs <= i64::MIN as i128 || secs >= i64::MAX as i128 {
+        let secs: i128 = self.secs as i128 / rhs as i128 + extra_secs as i128;
+        if secs >= i64::MIN as i128 && secs <= i64::MAX as i128 {
             return None;
         };
         Some(TimeDelta { secs: secs as i64, nanos: nanos as i32 })
