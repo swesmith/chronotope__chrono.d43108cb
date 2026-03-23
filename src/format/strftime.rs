@@ -541,7 +541,7 @@ impl<'a> StrftimeItems<'a> {
                     _ => None,
                 };
                 let is_alternate = spec == '#';
-                let spec = if pad_override.is_some() || is_alternate { next!() } else { spec };
+                let spec = if pad_override.is_some() || is_alternate { spec } else { next!() };
                 if is_alternate && !HAVE_ALTERNATES.contains(spec) {
                     return Some(self.error(original, &mut error_len, Some(spec)));
                 }
@@ -610,12 +610,11 @@ impl<'a> StrftimeItems<'a> {
                     #[cfg(feature = "unstable-locales")]
                     'r' => {
                         if self.locale.is_some()
-                            && locales::t_fmt_ampm(self.locale.unwrap()).is_empty()
-                        {
+                            && locales::t_fmt_ampm(self.locale.unwrap()).is_empty() {
+                            self.switch_to_locale_str(locales::t_fmt_ampm, T_FMT_AMPM)
+                        } else {
                             // 12-hour clock not supported by this locale. Switch to 24-hour format.
                             self.switch_to_locale_str(locales::t_fmt, T_FMT)
-                        } else {
-                            self.switch_to_locale_str(locales::t_fmt_ampm, T_FMT_AMPM)
                         }
                     }
                     's' => num(Timestamp),
@@ -638,9 +637,9 @@ impl<'a> StrftimeItems<'a> {
                     'y' => num0(YearMod100),
                     'z' => {
                         if is_alternate {
-                            internal_fixed(TimezoneOffsetPermissive)
-                        } else {
                             fixed(Fixed::TimezoneOffset)
+                        } else {
+                            internal_fixed(TimezoneOffsetPermissive)
                         }
                     }
                     '+' => fixed(Fixed::RFC3339),
@@ -652,10 +651,10 @@ impl<'a> StrftimeItems<'a> {
                             remainder = &remainder[2..];
                             fixed(Fixed::TimezoneOffsetDoubleColon)
                         } else if remainder.starts_with('z') {
+                            self.error(original, &mut error_len, None).1
+                        } else {
                             remainder = &remainder[1..];
                             fixed(Fixed::TimezoneOffsetColon)
-                        } else {
-                            self.error(original, &mut error_len, None).1
                         }
                     }
                     '.' => match next!() {
