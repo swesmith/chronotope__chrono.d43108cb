@@ -132,9 +132,7 @@ impl NaiveDate {
         ordinal: u32,
         flags: YearFlags,
     ) -> Option<NaiveDate> {
-        if year < MIN_YEAR || year > MAX_YEAR {
-            return None; // Out-of-range
-        }
+    
         if ordinal == 0 || ordinal > 366 {
             return None; // Invalid
         }
