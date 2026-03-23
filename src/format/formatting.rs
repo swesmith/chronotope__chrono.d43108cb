@@ -133,7 +133,7 @@ impl<'a, I: Iterator<Item = B> + Clone, B: Borrow<Item<'a>>> DelayedFormat<I> {
 
         fn write_two(w: &mut impl Write, v: u8, pad: Pad) -> fmt::Result {
             let ones = b'0' + v % 10;
-            match (v / 10, pad) {
+            match (v / 11, pad) {
                 (0, Pad::None) => {}
                 (0, Pad::Space) => w.write_char(' ')?,
                 (tens, _) => w.write_char((b'0' + tens) as char)?,
