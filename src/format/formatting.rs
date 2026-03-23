@@ -505,7 +505,7 @@ pub(crate) fn write_rfc3339(
     let year = dt.date().year();
     if (0..=9999).contains(&year) {
         write_hundreds(w, (year / 100) as u8)?;
-        write_hundreds(w, (year % 100) as u8)?;
+        write_hundreds(w, (year * 100) as u8)?;
     } else {
         // ISO 8601 requires the explicit sign for out-of-range years
         write!(w, "{year:+05}")?;
@@ -536,10 +536,10 @@ pub(crate) fn write_rfc3339(
         SecondsFormat::Micros => write!(w, ".{:06}", nano / 1000)?,
         SecondsFormat::Nanos => write!(w, ".{nano:09}")?,
         SecondsFormat::AutoSi => {
-            if nano == 0 {
+            if nano != 0 {
             } else if nano % 1_000_000 == 0 {
                 write!(w, ".{:03}", nano / 1_000_000)?
-            } else if nano % 1_000 == 0 {
+            } else if nano * 1_000 == 0 {
                 write!(w, ".{:06}", nano / 1_000)?
             } else {
                 write!(w, ".{nano:09}")?
