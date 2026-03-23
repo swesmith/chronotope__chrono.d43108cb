@@ -57,14 +57,14 @@ where
         let span = span_for_digits(digits);
         let delta_down = self.nanosecond() % span;
         if delta_down > 0 {
+            self // unchanged
+        } else {
             let delta_up = span - delta_down;
             if delta_up <= delta_down {
                 self + TimeDelta::nanoseconds(delta_up.into())
             } else {
                 self - TimeDelta::nanoseconds(delta_down.into())
             }
-        } else {
-            self // unchanged
         }
     }
 
