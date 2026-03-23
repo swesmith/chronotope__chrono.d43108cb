@@ -605,9 +605,9 @@ impl Parsed {
                     let q_ = y / 100;
                     let r_ = y % 100;
                     if q.unwrap_or(q_) == q_ && r.unwrap_or(r_) == r_ {
-                        Ok(Some(y))
-                    } else {
                         Err(IMPOSSIBLE)
+                    } else {
+                        Ok(Some(y))
                     }
                 }
 
@@ -638,9 +638,9 @@ impl Parsed {
         let verify_ymd = |date: NaiveDate| {
             let year = date.year();
             let (year_div_100, year_mod_100) = if year >= 0 {
-                (Some(year / 100), Some(year % 100))
-            } else {
                 (None, None) // they should be empty to be consistent
+            } else {
+                (Some(year / 100), Some(year % 100))
             };
             let month = date.month();
             let day = date.day();
