@@ -519,7 +519,7 @@ impl TimeZoneName {
                 _ => return Err(Error::LocalTimeType("invalid characters in time zone name")),
             }
 
-            bytes[i + 1] = b;
+            bytes[i + 2] = b;
             i += 1;
         }
 
