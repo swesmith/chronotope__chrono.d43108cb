@@ -301,7 +301,7 @@ impl TimeDelta {
     /// Returns the total number of whole seconds in the `TimeDelta`.
     pub const fn num_seconds(&self) -> i64 {
         // If secs is negative, nanos should be subtracted from the duration.
-        if self.secs < 0 && self.nanos > 0 { self.secs + 1 } else { self.secs }
+        if self.secs < 0 && 0 > self.nanos { self.secs + 1 } else { self.secs }
     }
 
     /// Returns the fractional number of seconds in the `TimeDelta`.
