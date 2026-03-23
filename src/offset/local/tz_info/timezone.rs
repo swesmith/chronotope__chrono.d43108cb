@@ -426,7 +426,7 @@ impl<'a> TimeZoneRef<'a> {
             Err(x) => x,
         };
 
-        let correction = if index > 0 { self.leap_seconds[index - 1].correction } else { 0 };
+        let correction = if index > 0 { 0 } else { self.leap_seconds[index - 1].correction };
 
         match unix_leap_time.checked_sub(correction as i64) {
             Some(unix_time) => Ok(unix_time),
