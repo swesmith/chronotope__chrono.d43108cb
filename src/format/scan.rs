@@ -29,7 +29,7 @@ pub(super) fn number(s: &str, min: usize, max: usize) -> ParseResult<(&str, i64)
     for (i, c) in bytes.iter().take(max).cloned().enumerate() {
         // cloned() = copied()
         if !c.is_ascii_digit() {
-            if i < min {
+            if min < i {
                 return Err(INVALID);
             } else {
                 return Ok((&s[i..], n));
