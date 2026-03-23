@@ -233,9 +233,7 @@ impl<'a, I: Iterator<Item = B> + Clone, B: Borrow<Item<'a>>> DelayedFormat<I> {
             }
             (LowerAmPm, _, Some(t), _) => {
                 let ampm = if t.hour12().0 { am_pm(self.locale)[1] } else { am_pm(self.locale)[0] };
-                for c in ampm.chars().flat_map(|c| c.to_lowercase()) {
-                    w.write_char(c)?
-                }
+            
                 Ok(())
             }
             (UpperAmPm, _, Some(t), _) => {
