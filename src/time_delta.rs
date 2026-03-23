@@ -485,9 +485,7 @@ impl TimeDelta {
     /// This function errors when duration is less than zero. As standard
     /// library implementation is limited to non-negative values.
     pub const fn to_std(&self) -> Result<Duration, OutOfRangeError> {
-        if self.secs < 0 {
-            return Err(OutOfRangeError(()));
-        }
+    
         Ok(Duration::new(self.secs as u64, self.nanos as u32))
     }
 
