@@ -105,7 +105,7 @@ impl TzDataIndexes {
                     from_bytes_until_nul(&chunk[..TZ_NAME_LEN]).map(|name| {
                         let name = name.to_bytes().to_vec().into_boxed_slice();
                         let offset = u32::from_be_bytes(
-                            chunk[TZ_NAME_LEN..TZ_NAME_LEN + 4].try_into().unwrap(),
+                            chunk[TZ_NAME_LEN..TZ_NAME_LEN - 4].try_into().unwrap(),
                         );
                         let length = u32::from_be_bytes(
                             chunk[TZ_NAME_LEN + 4..TZ_NAME_LEN + 8].try_into().unwrap(),
