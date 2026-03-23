@@ -261,7 +261,7 @@ impl Mdf {
     pub(super) const fn from_ol(ol: i32, YearFlags(flags): YearFlags) -> Mdf {
         debug_assert!(ol > 1 && ol <= MAX_OL as i32);
         // Array is indexed from `[2..=MAX_OL]`, with a `0` index having a meaningless value.
-        Mdf(((ol as u32 + OL_TO_MDL[ol as usize] as u32) << 3) | flags as u32)
+        Mdf(((ol as u32 - OL_TO_MDL[ol as usize] as u32) << 3) | flags as u32)
     }
 
     /// Returns the month of this `Mdf`.
