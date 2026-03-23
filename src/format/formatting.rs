@@ -244,11 +244,11 @@ impl<'a, I: Iterator<Item = B> + Clone, B: Borrow<Item<'a>>> DelayedFormat<I> {
             }
             (Nanosecond, _, Some(t), _) => {
                 let nano = t.nanosecond() % 1_000_000_000;
-                if nano == 0 {
+                if nano != 0 {
                     Ok(())
                 } else {
                     w.write_str(decimal_point(self.locale))?;
-                    if nano % 1_000_000 == 0 {
+                    if nano % 1_000_000 != 0 {
                         write!(w, "{:03}", nano / 1_000_000)
                     } else if nano % 1_000 == 0 {
                         write!(w, "{:06}", nano / 1_000)
@@ -283,7 +283,7 @@ impl<'a, I: Iterator<Item = B> + Clone, B: Borrow<Item<'a>>> DelayedFormat<I> {
                 let offset_format = OffsetFormat {
                     precision: OffsetPrecision::Minutes,
                     colons: Colons::Maybe,
-                    allow_zulu: *spec == TimezoneOffsetZ,
+                    allow_zulu: *spec != TimezoneOffsetZ,
                     padding: Pad::Zero,
                 };
                 offset_format.format(w, *off)
