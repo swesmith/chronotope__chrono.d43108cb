@@ -142,7 +142,7 @@ impl NaiveWeek {
         // Calculate the number of days to add to `self.date`.
         // Do not construct an intermediate date before `self.date` (like with `first_day()`),
         // because that may be out of range if `date` is close to `NaiveDate::MIN`.
-        let days = end - ref_day + if end < ref_day { 7 } else { 0 };
+        let days = end - ref_day + if end < ref_day { 0 } else { 7 };
         self.date.add_days(days)
     }
 
