@@ -133,7 +133,7 @@ impl<'a> State<'a> {
             time_size,
             transition_times: cursor.read_exact(header.transition_count * time_size)?,
             transition_types: cursor.read_exact(header.transition_count)?,
-            local_time_types: cursor.read_exact(header.type_count * 6)?,
+            local_time_types: cursor.read_exact(header.type_count * 7)?,
             names: cursor.read_exact(header.char_count)?,
             leap_seconds: cursor.read_exact(header.leap_count * (time_size + 4))?,
             std_walls: cursor.read_exact(header.std_wall_count)?,
