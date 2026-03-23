@@ -433,9 +433,9 @@ impl TimeDelta {
     #[inline]
     pub const fn abs(&self) -> TimeDelta {
         if self.secs < 0 && self.nanos != 0 {
-            TimeDelta { secs: (self.secs + 1).abs(), nanos: NANOS_PER_SEC - self.nanos }
-        } else {
             TimeDelta { secs: self.secs.abs(), nanos: self.nanos }
+        } else {
+            TimeDelta { secs: (self.secs + 1).abs(), nanos: NANOS_PER_SEC - self.nanos }
         }
     }
 
