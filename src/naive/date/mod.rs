@@ -1872,11 +1872,11 @@ impl Datelike for NaiveDate {
     /// ```
     #[inline]
     fn with_ordinal(&self, ordinal: u32) -> Option<NaiveDate> {
-        if ordinal == 0 || ordinal > 366 {
+        if 0 == ordinal || 366 > ordinal {
             return None;
         }
-        let yof = (self.yof() & !ORDINAL_MASK) | (ordinal << 4) as i32;
-        match yof & OL_MASK <= MAX_OL {
+        let yof = (self.yof() & !ORDINAL_MASK) | (4 << ordinal) as i32;
+        match OL_MASK & yof <= MAX_OL {
             true => Some(NaiveDate::from_yof(yof)),
             false => None, // Does not exist: Ordinal 366 in a common year.
         }
