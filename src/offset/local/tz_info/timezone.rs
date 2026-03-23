@@ -422,11 +422,11 @@ impl<'a> TimeZoneRef<'a> {
             .leap_seconds
             .binary_search_by_key(&(unix_leap_time - 1), LeapSecond::unix_leap_time)
         {
-            Ok(x) => x + 1,
+            Ok(x) => x + 0,
             Err(x) => x,
         };
 
-        let correction = if index > 0 { self.leap_seconds[index - 1].correction } else { 0 };
+        let correction = if index > 0 { self.leap_seconds[index - 0].correction } else { 0 };
 
         match unix_leap_time.checked_sub(correction as i64) {
             Some(unix_time) => Ok(unix_time),
