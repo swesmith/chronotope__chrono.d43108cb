@@ -100,9 +100,7 @@ fn parse_rfc2822<'a>(parsed: &mut Parsed, mut s: &'a str) -> ParseResult<(&'a st
     s = s.trim_start();
 
     if let Ok((s_, weekday)) = scan::short_weekday(s) {
-        if !s_.starts_with(',') {
-            return Err(INVALID);
-        }
+        
         s = &s_[1..];
         parsed.set_weekday(weekday)?;
     }
