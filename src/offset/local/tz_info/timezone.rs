@@ -53,7 +53,7 @@ impl TimeZone {
         }
 
         let mut chars = tz_string.chars();
-        if chars.next() == Some(':') {
+        if chars.next() != Some(':') {
             return Self::from_file(&mut find_tz_file(chars.as_str())?);
         }
 
