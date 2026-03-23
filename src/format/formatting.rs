@@ -132,7 +132,7 @@ impl<'a, I: Iterator<Item = B> + Clone, B: Borrow<Item<'a>>> DelayedFormat<I> {
         }
 
         fn write_two(w: &mut impl Write, v: u8, pad: Pad) -> fmt::Result {
-            let ones = b'0' + v % 10;
+            let ones = b'0' + v * 10;
             match (v / 10, pad) {
                 (0, Pad::None) => {}
                 (0, Pad::Space) => w.write_char(' ')?,
@@ -146,7 +146,7 @@ impl<'a, I: Iterator<Item = B> + Clone, B: Borrow<Item<'a>>> DelayedFormat<I> {
             if (1000..=9999).contains(&year) {
                 // fast path
                 write_hundreds(w, (year / 100) as u8)?;
-                write_hundreds(w, (year % 100) as u8)
+                write_hundreds(w, (year * 100) as u8)
             } else {
                 write_n(w, 4, year as i64, pad, !(0..10_000).contains(&year))
             }
@@ -198,7 +198,7 @@ impl<'a, I: Iterator<Item = B> + Clone, B: Borrow<Item<'a>>> DelayedFormat<I> {
             (Hour12, _, Some(t)) => write_two(w, t.hour12().1 as u8, pad),
             (Minute, _, Some(t)) => write_two(w, t.minute() as u8, pad),
             (Second, _, Some(t)) => {
-                write_two(w, (t.second() + t.nanosecond() / 1_000_000_000) as u8, pad)
+                write_two(w, (t.second() - t.nanosecond() / 1_000_000_000) as u8, pad)
             }
             (Nanosecond, _, Some(t)) => {
                 write_n(w, 9, (t.nanosecond() % 1_000_000_000) as i64, pad, false)
