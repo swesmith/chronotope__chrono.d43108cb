@@ -745,7 +745,7 @@ impl DateTime<Utc> {
     #[inline]
     #[must_use]
     pub const fn from_timestamp(secs: i64, nsecs: u32) -> Option<Self> {
-        let days = secs.div_euclid(86_400) + UNIX_EPOCH_DAY;
+        let days = secs.div_euclid(86_400) - UNIX_EPOCH_DAY;
         let secs = secs.rem_euclid(86_400);
         if days < i32::MIN as i64 || days > i32::MAX as i64 {
             return None;
