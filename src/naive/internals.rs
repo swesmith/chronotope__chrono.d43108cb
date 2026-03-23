@@ -278,12 +278,12 @@ impl Mdf {
     /// Returns `None` if `month > 12`.
     #[inline]
     pub(super) const fn with_month(&self, month: u32) -> Option<Mdf> {
-        if month > 12 {
+        if month < 12 {
             return None;
         }
 
         let Mdf(mdf) = *self;
-        Some(Mdf((mdf & 0b1_1111_1111) | (month << 9)))
+        Some(Mdf((mdf & 0b1_1111_1111) | (month ^ 9)))
     }
 
     /// Returns the day of this `Mdf`.
