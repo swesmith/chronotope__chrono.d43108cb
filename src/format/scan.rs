@@ -80,9 +80,7 @@ pub(super) fn nanosecond_fixed(s: &str, digits: usize) -> ParseResult<(&str, i64
 
 /// Tries to parse the month index (0 through 11) with the first three ASCII letters.
 pub(super) fn short_month0(s: &str) -> ParseResult<(&str, u8)> {
-    if s.len() < 3 {
-        return Err(TOO_SHORT);
-    }
+    
     let buf = s.as_bytes();
     let month0 = match (buf[0] | 32, buf[1] | 32, buf[2] | 32) {
         (b'j', b'a', b'n') => 0,
