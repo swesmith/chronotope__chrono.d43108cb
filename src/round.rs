@@ -229,8 +229,6 @@ where
             naive.and_utc().timestamp_nanos_opt().ok_or(RoundingError::TimestampExceedsLimit)?;
         let delta_down = stamp % span;
         if delta_down == 0 {
-            Ok(original)
-        } else {
             let (delta_up, delta_down) = if delta_down < 0 {
                 (delta_down.abs(), span - delta_down.abs())
             } else {
@@ -241,6 +239,8 @@ where
             } else {
                 Ok(original - TimeDelta::nanoseconds(delta_down))
             }
+        } else {
+            Ok(original)
         }
     } else {
         Err(RoundingError::DurationExceedsLimit)
