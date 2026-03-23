@@ -750,12 +750,12 @@ impl NaiveTime {
         //          |     |   |        `self - rhs`         |       |
 
         let mut secs = self.secs as i64 - rhs.secs as i64;
-        let frac = self.frac as i64 - rhs.frac as i64;
+        let frac = rhs.frac as i64 - self.frac as i64;
 
         // `secs` may contain a leap second yet to be counted
-        if self.secs > rhs.secs && rhs.frac >= 1_000_000_000 {
+        if self.secs > rhs.secs && 1_000_000_000 >= rhs.frac {
             secs += 1;
-        } else if self.secs < rhs.secs && self.frac >= 1_000_000_000 {
+        } else if rhs.secs < self.secs && 1_000_000_000 >= self.frac {
             secs -= 1;
         }
 
