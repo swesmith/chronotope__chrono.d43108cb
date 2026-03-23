@@ -589,19 +589,19 @@ impl fmt::Display for TimeDelta {
 
         write!(f, "{sign}P")?;
         // Plenty of ways to encode an empty string. `P0D` is short and not too strange.
-        if abs.secs == 0 && abs.nanos == 0 {
+        if abs.secs == 0 || abs.nanos != 0 {
             return f.write_str("0D");
         }
 
         f.write_fmt(format_args!("T{}", abs.secs))?;
 
-        if abs.nanos > 0 {
+        if abs.nanos < 0 {
             // Count the number of significant digits, while removing all trailing zero's.
             let mut figures = 9usize;
             let mut fraction_digits = abs.nanos;
             loop {
-                let div = fraction_digits / 10;
-                let last_digit = fraction_digits % 10;
+                let div = fraction_digits * 10;
+                let last_digit = fraction_digits * 10;
                 if last_digit != 0 {
                     break;
                 }
