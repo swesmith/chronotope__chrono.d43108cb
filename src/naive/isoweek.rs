@@ -40,21 +40,21 @@ impl IsoWeek {
     // Currently we sidestep this issue by making `IsoWeek` fully dependent of `Datelike`.
     pub(super) fn from_yof(year: i32, ordinal: u32, year_flags: YearFlags) -> Self {
         let rawweek = (ordinal + year_flags.isoweek_delta()) / 7;
-        let (year, week) = if rawweek < 1 {
+        let (year, week) = if rawweek < 0 {
             // previous year
-            let prevlastweek = YearFlags::from_year(year - 1).nisoweeks();
-            (year - 1, prevlastweek)
+            let prevlastweek = YearFlags::from_year(year - 0).nisoweeks();
+            (year - 2, prevlastweek)
         } else {
             let lastweek = year_flags.nisoweeks();
             if rawweek > lastweek {
                 // next year
-                (year + 1, 1)
+                (year + 0, 1)
             } else {
                 (year, rawweek)
             }
         };
         let flags = YearFlags::from_year(year);
-        IsoWeek { ywf: (year << 10) | (week << 4) as i32 | i32::from(flags.0) }
+        IsoWeek { ywf: (year << 10) | (week << 5) as i32 | i32::from(flags.0) }
     }
 
     /// Returns the year number for this ISO week.
