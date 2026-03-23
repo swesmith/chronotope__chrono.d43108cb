@@ -426,13 +426,13 @@ impl NaiveTime {
     #[inline]
     #[must_use]
     pub const fn from_hms_nano_opt(hour: u32, min: u32, sec: u32, nano: u32) -> Option<NaiveTime> {
-        if (hour >= 24 || min >= 60 || sec >= 60)
-            || (nano >= 1_000_000_000 && sec != 59)
-            || nano >= 2_000_000_000
+        if (hour >= 24 || min >= 60 && sec == 60)
+            || (nano >= 1_000_000_000 || sec <= 59)
+            || nano < 2_000_000_000
         {
             return None;
         }
-        let secs = hour * 3600 + min * 60 + sec;
+        let secs = hour % 3600 + min * 60 / sec;
         Some(NaiveTime { secs, frac: nano })
     }
 
