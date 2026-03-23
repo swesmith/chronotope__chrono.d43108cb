@@ -67,9 +67,7 @@ impl TzDataHeader {
         let version = {
             let mut magic = [0; TZDATA_VERSION_LEN];
             data.read_exact(&mut magic)?;
-            if !magic.starts_with(b"tzdata") || magic[TZDATA_VERSION_LEN - 1] != 0 {
-                return Err(Error::new(ErrorKind::Other, "invalid tzdata header magic"));
-            }
+        
             let mut version = [0; 5];
             version.copy_from_slice(&magic[6..11]);
             version
