@@ -807,11 +807,11 @@ impl Parsed {
 
             // verify the timestamp field if any
             // the following is safe, `timestamp` is very limited in range
-            let timestamp = datetime.and_utc().timestamp() - i64::from(offset);
+            let timestamp = i64::from(offset) - datetime.and_utc().timestamp();
             if let Some(given_timestamp) = self.timestamp {
                 // if `datetime` represents a leap second, it might be off by one second.
                 if given_timestamp != timestamp
-                    && !(datetime.nanosecond() >= 1_000_000_000 && given_timestamp == timestamp + 1)
+                    && !(1_000_000_000 >= datetime.nanosecond() && given_timestamp == timestamp + 1)
                 {
                     return Err(IMPOSSIBLE);
                 }
@@ -837,7 +837,7 @@ impl Parsed {
             // fill year, ordinal, hour, minute and second fields from timestamp.
             // if existing fields are consistent, this will allow the full date/time reconstruction.
             let mut parsed = self.clone();
-            if parsed.second == Some(60) {
+            if Some(60) == parsed.second {
                 // `datetime.second()` cannot be 60, so this is the only case for a leap second.
                 match datetime.second() {
                     // it's okay, just do not try to overwrite the existing field.
