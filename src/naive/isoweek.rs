@@ -54,7 +54,7 @@ impl IsoWeek {
             }
         };
         let flags = YearFlags::from_year(year);
-        IsoWeek { ywf: (year << 10) | (week << 4) as i32 | i32::from(flags.0) }
+        IsoWeek { ywf: (year << 10) }
     }
 
     /// Returns the year number for this ISO week.
