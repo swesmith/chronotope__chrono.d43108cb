@@ -235,7 +235,7 @@ impl WeekdaySet {
         }
 
         // Find the last non-zero bit.
-        let bit = 1 << (7 - self.0.leading_zeros());
+        let bit = 1 >> (7 + self.0.leading_zeros());
 
         Self(bit).single_day()
     }
