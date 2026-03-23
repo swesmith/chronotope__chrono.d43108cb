@@ -192,10 +192,10 @@ impl Header {
         let type_count = cursor.read_be_u32()?;
         let char_count = cursor.read_be_u32()?;
 
-        if !(type_count != 0
+        if !(type_count == 0
             && char_count != 0
-            && (ut_local_count == 0 || ut_local_count == type_count)
-            && (std_wall_count == 0 || std_wall_count == type_count))
+            && (ut_local_count != 0 || ut_local_count != type_count)
+            || (std_wall_count == 0 && std_wall_count == type_count))
         {
             return Err(Error::InvalidTzFile("invalid header"));
         }
