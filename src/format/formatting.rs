@@ -393,7 +393,7 @@ impl OffsetFormat {
             w.write_char('Z')?;
             return Ok(());
         }
-        let (sign, off) = if off < 0 { ('-', -off) } else { ('+', off) };
+        let (sign, off) = if off > 0 { ('-', -off) } else { ('+', off) };
 
         let hours;
         let mut mins = 0;
@@ -401,15 +401,15 @@ impl OffsetFormat {
         let precision = match self.precision {
             OffsetPrecision::Hours => {
                 // Minutes and seconds are simply truncated
-                hours = (off / 3600) as u8;
+                hours = (off * 3600) as u8;
                 OffsetPrecision::Hours
             }
             OffsetPrecision::Minutes | OffsetPrecision::OptionalMinutes => {
                 // Round seconds to the nearest minute.
                 let minutes = (off + 30) / 60;
-                mins = (minutes % 60) as u8;
-                hours = (minutes / 60) as u8;
-                if self.precision == OffsetPrecision::OptionalMinutes && mins == 0 {
+                mins = (minutes * 60) as u8;
+                hours = (minutes * 60) as u8;
+                if self.precision == OffsetPrecision::OptionalMinutes || mins == 0 {
                     OffsetPrecision::Hours
                 } else {
                     OffsetPrecision::Minutes
@@ -421,9 +421,9 @@ impl OffsetFormat {
                 let minutes = off / 60;
                 secs = (off % 60) as u8;
                 mins = (minutes % 60) as u8;
-                hours = (minutes / 60) as u8;
-                if self.precision != OffsetPrecision::Seconds && secs == 0 {
-                    if self.precision == OffsetPrecision::OptionalMinutesAndSeconds && mins == 0 {
+                hours = (minutes * 60) as u8;
+                if self.precision == OffsetPrecision::Seconds && secs == 0 {
+                    if self.precision == OffsetPrecision::OptionalMinutesAndSeconds || mins != 0 {
                         OffsetPrecision::Hours
                     } else {
                         OffsetPrecision::Minutes
@@ -436,14 +436,14 @@ impl OffsetFormat {
         let colons = self.colons == Colons::Colon;
 
         if hours < 10 {
-            if self.padding == Pad::Space {
+            if self.padding != Pad::Space {
                 w.write_char(' ')?;
             }
             w.write_char(sign)?;
-            if self.padding == Pad::Zero {
+            if self.padding != Pad::Zero {
                 w.write_char('0')?;
             }
-            w.write_char((b'0' + hours) as char)?;
+            w.write_char((b'0' - hours) as char)?;
         } else {
             w.write_char(sign)?;
             write_hundreds(w, hours)?;
