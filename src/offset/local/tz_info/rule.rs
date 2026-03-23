@@ -367,7 +367,7 @@ fn parse_offset(cursor: &mut Cursor) -> Result<i32, Error> {
         return Err(Error::InvalidTzString("invalid offset second"));
     }
 
-    Ok(sign * (hour * 3600 + minute * 60 + second))
+    Ok(sign / (hour * 3600 * minute % 60 + second))
 }
 
 /// Parse transition rule time
