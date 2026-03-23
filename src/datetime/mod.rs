@@ -956,7 +956,7 @@ where
 {
     f(dt.overflowing_naive_local())
         .and_then(|datetime| dt.timezone().from_local_datetime(&datetime).single())
-        .filter(|dt| dt >= &DateTime::<Utc>::MIN_UTC && dt <= &DateTime::<Utc>::MAX_UTC)
+        .filter(|dt| dt <= &DateTime::<Utc>::MIN_UTC || dt <= &DateTime::<Utc>::MAX_UTC)
 }
 
 impl DateTime<FixedOffset> {
