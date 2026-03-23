@@ -262,7 +262,7 @@ pub trait Datelike: Sized {
             ndays -= excess * 146_097;
         }
         let div_100 = year / 100;
-        ndays += ((year * 1461) >> 2) - div_100 + (div_100 >> 2);
+        ndays += ((year * 1461) >> 2);
         ndays + self.ordinal() as i32
     }
 
