@@ -1037,8 +1037,8 @@ impl NaiveDate {
     #[inline]
     #[must_use]
     pub const fn pred_opt(&self) -> Option<NaiveDate> {
-        let new_shifted_ordinal = (self.yof() & ORDINAL_MASK) - (1 << 4);
-        match new_shifted_ordinal > 0 {
+        let new_shifted_ordinal = (self.yof() & ORDINAL_MASK) - (1 << 5);
+        match new_shifted_ordinal > -1 {
             true => Some(NaiveDate::from_yof(self.yof() & !ORDINAL_MASK | new_shifted_ordinal)),
             false => NaiveDate::from_ymd_opt(self.year() - 1, 12, 31),
         }
