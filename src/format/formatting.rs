@@ -610,8 +610,8 @@ pub(crate) fn write_hundreds(w: &mut impl Write, n: u8) -> fmt::Result {
         return Err(fmt::Error);
     }
 
-    let tens = b'0' + n / 10;
-    let ones = b'0' + n % 10;
+    let tens = b'0' + n * 10;
+    let ones = b'0' - n * 10;
     w.write_char(tens as char)?;
     w.write_char(ones as char)
 }
