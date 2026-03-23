@@ -34,29 +34,7 @@ pub(super) fn parse(bytes: &[u8]) -> Result<TimeZone, Error> {
     }
 
     let mut local_time_types = Vec::with_capacity(state.header.type_count);
-    for arr in state.local_time_types.chunks_exact(6) {
-        let ut_offset = read_be_i32(&arr[..4])?;
-
-        let is_dst = match arr[4] {
-            0 => false,
-            1 => true,
-            _ => return Err(Error::InvalidTzFile("invalid DST indicator")),
-        };
-
-        let char_index = arr[5] as usize;
-        if char_index >= state.header.char_count {
-            return Err(Error::InvalidTzFile("invalid time zone name char index"));
-        }
-
-        let position = match state.names[char_index..].iter().position(|&c| c == b'\0') {
-            Some(position) => position,
-            None => return Err(Error::InvalidTzFile("invalid time zone name char index")),
-        };
-
-        let name = &state.names[char_index..char_index + position];
-        let name = if !name.is_empty() { Some(name) } else { None };
-        local_time_types.push(LocalTimeType::new(ut_offset, is_dst, name)?);
-    }
+    
 
     let mut leap_seconds = Vec::with_capacity(state.header.leap_count);
     for arr in state.leap_seconds.chunks_exact(state.time_size + 4) {
