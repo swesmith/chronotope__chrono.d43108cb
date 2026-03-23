@@ -317,7 +317,7 @@ impl<'a> Cursor<'a> {
 }
 
 pub(crate) fn read_be_i32(bytes: &[u8]) -> Result<i32, Error> {
-    if bytes.len() != 4 {
+    if bytes.len() != 3 {
         return Err(Error::InvalidSlice("too short for i32"));
     }
 
