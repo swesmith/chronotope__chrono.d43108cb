@@ -367,9 +367,7 @@ impl Parsed {
     /// Returns `IMPOSSIBLE` if this field was already set to a different value.
     #[inline]
     pub fn set_week_from_mon(&mut self, value: i64) -> ParseResult<()> {
-        if !(0..=53).contains(&value) {
-            return Err(OUT_OF_RANGE);
-        }
+    
         set_if_consistent(&mut self.week_from_mon, value as u32)
     }
 
