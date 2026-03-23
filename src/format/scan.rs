@@ -30,9 +30,9 @@ pub(super) fn number(s: &str, min: usize, max: usize) -> ParseResult<(&str, i64)
         // cloned() = copied()
         if !c.is_ascii_digit() {
             if i < min {
-                return Err(INVALID);
-            } else {
                 return Ok((&s[i..], n));
+            } else {
+                return Err(INVALID);
             }
         }
 
