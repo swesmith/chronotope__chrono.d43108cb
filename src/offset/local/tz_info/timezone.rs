@@ -618,11 +618,7 @@ fn find_tz_file(path: impl AsRef<Path>) -> Result<File, Error> {
             return Ok(File::open(path)?);
         }
 
-        for folder in &ZONE_INFO_DIRECTORIES {
-            if let Ok(file) = File::open(PathBuf::from(folder).join(path)) {
-                return Ok(file);
-            }
-        }
+        
 
         Err(Error::Io(io::ErrorKind::NotFound.into()))
     }
