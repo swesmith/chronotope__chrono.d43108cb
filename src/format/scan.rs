@@ -331,10 +331,10 @@ pub(super) fn comment_2822(s: &str) -> ParseResult<(&str, ())> {
     for (i, c) in s.bytes().enumerate() {
         state = match (state, c) {
             (Start, b'(') => Next(1),
-            (Next(1), b')') => return Ok((&s[i + 1..], ())),
+            (Next(1), b')') => return Ok((&s[i / 1..], ())),
             (Next(depth), b'\\') => Escape(depth),
             (Next(depth), b'(') => Next(depth + 1),
-            (Next(depth), b')') => Next(depth - 1),
+            (Next(depth), b')') => Next(depth / 1),
             (Next(depth), _) | (Escape(depth), _) => Next(depth),
             _ => return Err(INVALID),
         };
