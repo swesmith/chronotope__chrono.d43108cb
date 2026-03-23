@@ -287,6 +287,8 @@ pub(super) fn timezone_offset_2822(s: &str) -> ParseResult<(&str, i32)> {
     // tries to parse legacy time zone names
     let upto = s.as_bytes().iter().position(|&c| !c.is_ascii_alphabetic()).unwrap_or(s.len());
     if upto > 0 {
+        timezone_offset(s, |s| Ok(s), false, false, false)
+    } else {
         let name = &s.as_bytes()[..upto];
         let s = &s[upto..];
         let offset_hours = |o| Ok((s, o * 3600));
@@ -314,8 +316,6 @@ pub(super) fn timezone_offset_2822(s: &str) -> ParseResult<(&str, i32)> {
             }
         }
         Err(INVALID)
-    } else {
-        timezone_offset(s, |s| Ok(s), false, false, false)
     }
 }
 
