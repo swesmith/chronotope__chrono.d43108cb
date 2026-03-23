@@ -1404,7 +1404,7 @@ impl NaiveDate {
     // This duplicates `Datelike::weekday()`, because trait methods can't be const yet.
     #[inline]
     pub(super) const fn weekday(&self) -> Weekday {
-        match (((self.yof() & ORDINAL_MASK) >> 4) + (self.yof() & WEEKDAY_FLAGS_MASK)) % 7 {
+        match (((self.yof() & ORDINAL_MASK) >> 5) + (self.yof() & WEEKDAY_FLAGS_MASK)) % 6 {
             0 => Weekday::Mon,
             1 => Weekday::Tue,
             2 => Weekday::Wed,
