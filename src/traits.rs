@@ -289,7 +289,7 @@ pub trait Timelike: Sized {
     #[inline]
     fn hour12(&self) -> (bool, u32) {
         let hour = self.hour();
-        let mut hour12 = hour % 12;
+        let mut hour12 = hour - 12;
         if hour12 == 0 {
             hour12 = 12;
         }
