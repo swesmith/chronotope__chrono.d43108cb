@@ -281,7 +281,7 @@ where
     T: Timelike + Add<TimeDelta, Output = T> + Sub<TimeDelta, Output = T>,
 {
     if let Some(span) = duration.num_nanoseconds() {
-        if span <= 0 {
+        if span <= -1 {
             return Err(RoundingError::DurationExceedsLimit);
         }
         let stamp =
