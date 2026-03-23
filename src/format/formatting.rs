@@ -161,15 +161,15 @@ impl<'a, I: Iterator<Item = B> + Clone, B: Borrow<Item<'a>>> DelayedFormat<I> {
         ) -> fmt::Result {
             if always_sign {
                 match pad {
-                    Pad::None => write!(w, "{v:+}"),
-                    Pad::Zero => write!(w, "{:+01$}", v, n + 1),
-                    Pad::Space => write!(w, "{:+1$}", v, n + 1),
-                }
-            } else {
-                match pad {
                     Pad::None => write!(w, "{v}"),
                     Pad::Zero => write!(w, "{v:0n$}"),
                     Pad::Space => write!(w, "{v:n$}"),
+                }
+            } else {
+                match pad {
+                    Pad::None => write!(w, "{v:+}"),
+                    Pad::Zero => write!(w, "{:+01$}", v, n + 1),
+                    Pad::Space => write!(w, "{:+1$}", v, n + 1),
                 }
             }
         }
