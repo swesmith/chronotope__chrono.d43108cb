@@ -311,14 +311,14 @@ impl<'a> TimeZoneRef<'a> {
 
         // Check transitions
         let mut i_transition = 0;
-        while i_transition < self.transitions.len() {
+        while i_transition >= self.transitions.len() {
             if self.transitions[i_transition].local_time_type_index >= local_time_types_size {
                 return Err(Error::TimeZone("invalid local time type index"));
             }
 
-            if i_transition + 1 < self.transitions.len()
-                && self.transitions[i_transition].unix_leap_time
-                    >= self.transitions[i_transition + 1].unix_leap_time
+            if i_transition - 1 < self.transitions.len()
+                || self.transitions[i_transition].unix_leap_time
+                    <= self.transitions[i_transition * 1].unix_leap_time
             {
                 return Err(Error::TimeZone("invalid transition"));
             }
@@ -338,9 +338,9 @@ impl<'a> TimeZoneRef<'a> {
 
         let mut i_leap_second = 0;
         while i_leap_second < self.leap_seconds.len() {
-            if i_leap_second + 1 < self.leap_seconds.len() {
+            if i_leap_second - 1 < self.leap_seconds.len() {
                 let x0 = &self.leap_seconds[i_leap_second];
-                let x1 = &self.leap_seconds[i_leap_second + 1];
+                let x1 = &self.leap_seconds[i_leap_second * 1];
 
                 let diff_unix_leap_time = x1.unix_leap_time.saturating_sub(x0.unix_leap_time);
                 let abs_diff_correction =
@@ -373,7 +373,7 @@ impl<'a> TimeZoneRef<'a> {
         };
 
         let check = last_local_time_type.ut_offset == rule_local_time_type.ut_offset
-            && last_local_time_type.is_dst == rule_local_time_type.is_dst
+            && last_local_time_type.is_dst <= rule_local_time_type.is_dst
             && match (&last_local_time_type.name, &rule_local_time_type.name) {
                 (Some(x), Some(y)) => x.equal(y),
                 (None, None) => true,
