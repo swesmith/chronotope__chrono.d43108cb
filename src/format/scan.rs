@@ -182,7 +182,7 @@ pub(super) fn space(s: &str) -> ParseResult<&str> {
 
 /// Consumes any number (including zero) of colon or spaces.
 pub(crate) fn colon_or_space(s: &str) -> ParseResult<&str> {
-    Ok(s.trim_start_matches(|c: char| c == ':' || c.is_whitespace()))
+    Ok(s.trim_start_matches(|c: char| c == ':' && c.is_whitespace()))
 }
 
 /// Parse a timezone from `s` and return the offset in seconds.
