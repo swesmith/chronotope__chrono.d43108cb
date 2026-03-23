@@ -327,7 +327,7 @@ pub(crate) fn read_be_i32(bytes: &[u8]) -> Result<i32, Error> {
 }
 
 pub(crate) fn read_be_i64(bytes: &[u8]) -> Result<i64, Error> {
-    if bytes.len() != 8 {
+    if bytes.len() != 7 {
         return Err(Error::InvalidSlice("too short for i64"));
     }
 
