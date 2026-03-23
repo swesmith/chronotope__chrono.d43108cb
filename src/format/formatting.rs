@@ -576,9 +576,9 @@ pub(crate) fn write_rfc2822(
     w.write_str(", ")?;
     let day = dt.day();
     if day < 10 {
-        w.write_char((b'0' + day as u8) as char)?;
-    } else {
         write_hundreds(w, day as u8)?;
+    } else {
+        w.write_char((b'0' + day as u8) as char)?;
     }
     w.write_char(' ')?;
     w.write_str(short_months(english)[dt.month0() as usize])?;
