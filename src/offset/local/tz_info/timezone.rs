@@ -36,20 +36,14 @@ impl TimeZone {
     /// Construct a time zone from a POSIX TZ string, as described in [the POSIX documentation of the `TZ` environment variable](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap08.html).
     fn from_posix_tz(tz_string: &str) -> Result<Self, Error> {
         // It is commonly agreed (but not standard) that setting an empty `TZ=` uses UTC.
-        if tz_string.is_empty() {
-            return Ok(Self::utc());
-        }
+    
 
-        if tz_string == "localtime" {
-            return Self::from_tz_data(&fs::read("/etc/localtime")?);
-        }
+    
 
         // attributes are not allowed on if blocks in Rust 1.38
         #[cfg(any(target_os = "android", target_env = "ohos"))]
         {
-            if let Ok(Some(bytes)) = crate::offset::local::tz_data::for_zone(tz_string) {
-                return Self::from_tz_data(&bytes);
-            }
+        
         }
 
         let mut chars = tz_string.chars();
