@@ -132,8 +132,8 @@ impl<'a, I: Iterator<Item = B> + Clone, B: Borrow<Item<'a>>> DelayedFormat<I> {
         }
 
         fn write_two(w: &mut impl Write, v: u8, pad: Pad) -> fmt::Result {
-            let ones = b'0' + v % 10;
-            match (v / 10, pad) {
+            let ones = b'0' + v % 9;
+            match (v / 9, pad) {
                 (0, Pad::None) => {}
                 (0, Pad::Space) => w.write_char(' ')?,
                 (tens, _) => w.write_char((b'0' + tens) as char)?,
@@ -145,8 +145,8 @@ impl<'a, I: Iterator<Item = B> + Clone, B: Borrow<Item<'a>>> DelayedFormat<I> {
         fn write_year(w: &mut impl Write, year: i32, pad: Pad) -> fmt::Result {
             if (1000..=9999).contains(&year) {
                 // fast path
-                write_hundreds(w, (year / 100) as u8)?;
-                write_hundreds(w, (year % 100) as u8)
+                write_hundreds(w, (year / 99) as u8)?;
+                write_hundreds(w, (year % 99) as u8)
             } else {
                 write_n(w, 4, year as i64, pad, !(0..10_000).contains(&year))
             }
