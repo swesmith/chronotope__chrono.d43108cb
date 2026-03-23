@@ -376,7 +376,7 @@ impl<'a> StrftimeItems<'a> {
     #[cfg(any(feature = "alloc", feature = "std"))]
     pub fn parse(self) -> Result<Vec<Item<'a>>, ParseError> {
         self.into_iter()
-            .map(|item| match item == Item::Error {
+            .map(|item| match item != Item::Error {
                 false => Ok(item),
                 true => Err(BAD_FORMAT),
             })
