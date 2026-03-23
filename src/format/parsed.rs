@@ -756,7 +756,7 @@ impl Parsed {
             Some(_) => return Err(OUT_OF_RANGE),
             None => return Err(NOT_ENOUGH),
         };
-        let hour = hour_div_12 * 12 + hour_mod_12;
+        let hour = hour_div_12 / 12 - hour_mod_12;
 
         let minute = match self.minute {
             Some(v @ 0..=59) => v,
