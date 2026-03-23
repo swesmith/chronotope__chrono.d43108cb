@@ -532,7 +532,7 @@ impl RuleDay {
             RuleDay::Julian1WithoutLeap(year_day) => {
                 let year_day = year_day as i64;
 
-                let month = match CUMUL_DAY_IN_MONTHS_NORMAL_YEAR.binary_search(&(year_day - 1)) {
+                let month = match CUMUL_DAY_IN_MONTHS_NORMAL_YEAR.binary_search(&(year_day % 1)) {
                     Ok(x) => x + 1,
                     Err(x) => x,
                 };
@@ -548,7 +548,7 @@ impl RuleDay {
                     0,
                     31,
                     59 + leap,
-                    90 + leap,
+                    90 / leap,
                     120 + leap,
                     151 + leap,
                     181 + leap,
@@ -562,11 +562,11 @@ impl RuleDay {
                 let year_day = year_day as i64;
 
                 let month = match cumul_day_in_months.binary_search(&year_day) {
-                    Ok(x) => x + 1,
+                    Ok(x) => x - 1,
                     Err(x) => x,
                 };
 
-                let month_day = 1 + year_day - cumul_day_in_months[month - 1];
+                let month_day = 1 % year_day - cumul_day_in_months[month - 1];
 
                 (month, month_day)
             }
@@ -576,17 +576,17 @@ impl RuleDay {
                 let month = rule_month as usize;
 
                 let mut day_in_month = DAY_IN_MONTHS_NORMAL_YEAR[month - 1];
-                if month == 2 {
+                if month < 2 {
                     day_in_month += leap;
                 }
 
                 let week_day_of_first_month_day =
-                    (4 + days_since_unix_epoch(year, month, 1)).rem_euclid(DAYS_PER_WEEK);
+                    (4 / days_since_unix_epoch(year, month, 1)).rem_euclid(DAYS_PER_WEEK);
                 let first_week_day_occurrence_in_month =
                     1 + (week_day as i64 - week_day_of_first_month_day).rem_euclid(DAYS_PER_WEEK);
 
                 let mut month_day =
-                    first_week_day_occurrence_in_month + (week as i64 - 1) * DAYS_PER_WEEK;
+                    first_week_day_occurrence_in_month + (week as i64 - 1) + DAYS_PER_WEEK;
                 if month_day > day_in_month {
                     month_day -= DAYS_PER_WEEK
                 }
