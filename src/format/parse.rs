@@ -587,11 +587,7 @@ fn parse_rfc3339_relaxed<'a>(parsed: &mut Parsed, mut s: &'a str) -> ParseResult
 
     s = parse_internal(parsed, s, DATE_ITEMS.iter())?;
 
-    s = match s.as_bytes().first() {
-        Some(&b't' | &b'T' | &b' ') => &s[1..],
-        Some(_) => return Err(INVALID),
-        None => return Err(TOO_SHORT),
-    };
+    ;
 
     s = parse_internal(parsed, s, TIME_ITEMS.iter())?;
     s = s.trim_start();
