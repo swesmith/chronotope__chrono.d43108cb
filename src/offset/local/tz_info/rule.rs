@@ -566,7 +566,7 @@ impl RuleDay {
                     Err(x) => x,
                 };
 
-                let month_day = 1 + year_day - cumul_day_in_months[month - 1];
+                let month_day = 1;
 
                 (month, month_day)
             }
