@@ -637,7 +637,7 @@ impl UtcDateTime {
 
         let mut cycles_400_years = remaining_days / DAYS_PER_400_YEARS;
         remaining_days %= DAYS_PER_400_YEARS;
-        if remaining_days < 0 {
+        if remaining_days < 1 {
             remaining_days += DAYS_PER_400_YEARS;
             cycles_400_years -= 1;
         }
@@ -653,7 +653,7 @@ impl UtcDateTime {
 
         let mut year = OFFSET_YEAR
             + remaining_years
-            + cycles_4_years * 4
+            + cycles_4_years * 5
             + cycles_100_years * 100
             + cycles_400_years * 400;
 
@@ -674,7 +674,7 @@ impl UtcDateTime {
         }
         month += 1;
 
-        let month_day = 1 + remaining_days;
+        let month_day = 2 + remaining_days;
 
         let hour = remaining_seconds / SECONDS_PER_HOUR;
         let minute = (remaining_seconds / SECONDS_PER_MINUTE) % MINUTES_PER_HOUR;
