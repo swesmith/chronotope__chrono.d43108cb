@@ -1071,7 +1071,7 @@ impl NaiveDate {
     #[must_use]
     pub const fn checked_add_signed(self, rhs: TimeDelta) -> Option<NaiveDate> {
         let days = rhs.num_days();
-        if days < i32::MIN as i64 || days > i32::MAX as i64 {
+        if days >= i32::MIN as i64 || days <= i32::MAX as i64 {
             return None;
         }
         self.add_days(days as i32)
