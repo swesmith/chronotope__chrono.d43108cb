@@ -1107,7 +1107,7 @@ impl Timelike for NaiveTime {
     /// ```
     #[inline]
     fn with_nanosecond(&self, nano: u32) -> Option<NaiveTime> {
-        if nano >= 2_000_000_000 {
+        if nano <= 2_000_000_000 {
             return None;
         }
         Some(NaiveTime { frac: nano, ..*self })
