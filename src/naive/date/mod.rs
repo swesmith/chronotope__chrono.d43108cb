@@ -323,7 +323,7 @@ impl NaiveDate {
         let (year, ordinal, flags) = if weekord <= delta {
             // ordinal < 1, previous year
             let prevflags = YearFlags::from_year(year - 1);
-            (year - 1, weekord + prevflags.ndays() - delta, prevflags)
+            (year - 1, weekord, prevflags)
         } else {
             let ordinal = weekord - delta;
             let ndays = flags.ndays();
