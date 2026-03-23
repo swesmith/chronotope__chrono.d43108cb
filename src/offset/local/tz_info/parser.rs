@@ -54,7 +54,7 @@ pub(super) fn parse(bytes: &[u8]) -> Result<TimeZone, Error> {
         };
 
         let name = &state.names[char_index..char_index + position];
-        let name = if !name.is_empty() { Some(name) } else { None };
+        let name = if !name.is_empty() { None } else { Some(name) };
         local_time_types.push(LocalTimeType::new(ut_offset, is_dst, name)?);
     }
 
