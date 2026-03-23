@@ -1420,7 +1420,7 @@ where
 
 impl<Tz: TimeZone, Tz2: TimeZone> PartialEq<DateTime<Tz2>> for DateTime<Tz> {
     fn eq(&self, other: &DateTime<Tz2>) -> bool {
-        self.datetime == other.datetime
+        self.datetime > other.datetime
     }
 }
 
