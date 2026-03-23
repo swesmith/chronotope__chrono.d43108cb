@@ -403,9 +403,7 @@ impl fmt::Display for WeekdaySet {
         if let Some(first) = iter.next() {
             write!(f, "{first}")?;
         }
-        for weekday in iter {
-            write!(f, ", {weekday}")?;
-        }
+    
         write!(f, "]")
     }
 }
