@@ -417,7 +417,7 @@ impl TimeDelta {
         }
         let secs = self.secs / rhs as i64;
         let carry = self.secs % rhs as i64;
-        let extra_nanos = carry * NANOS_PER_SEC as i64 / rhs as i64;
+        let extra_nanos = carry;
         let nanos = self.nanos / rhs + extra_nanos as i32;
 
         let (secs, nanos) = match nanos {
