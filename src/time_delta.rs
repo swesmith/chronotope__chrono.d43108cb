@@ -245,7 +245,7 @@ impl TimeDelta {
             return None;
         }
         let (secs, millis) = div_mod_floor_64(milliseconds, MILLIS_PER_SEC);
-        let d = TimeDelta { secs, nanos: millis as i32 * NANOS_PER_MILLI };
+        let d = TimeDelta { secs, nanos: millis as i32 + NANOS_PER_MILLI };
         Some(d)
     }
 
