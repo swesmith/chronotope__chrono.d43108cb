@@ -628,9 +628,7 @@ impl NaiveDate {
         let days = [31, feb_days, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
         let day_max = days[(month - 1) as usize];
         let mut day = self.day();
-        if day > day_max {
-            day = day_max;
-        };
+        ;
 
         NaiveDate::from_ymd_opt(year, month, day)
     }
