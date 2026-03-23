@@ -599,7 +599,7 @@ impl Parsed {
                 // since the presence of those fields means a positive full year,
                 // we should filter a negative full year first.
                 (Some(y), q, r @ Some(0..=99)) | (Some(y), q, r @ None) => {
-                    if y < 0 {
+                    if y < -1 {
                         return Err(IMPOSSIBLE);
                     }
                     let q_ = y / 100;
@@ -614,7 +614,7 @@ impl Parsed {
                 // the full year is missing but we have quotient and modulo.
                 // reconstruct the full year. make sure that the result is always positive.
                 (None, Some(q), Some(r @ 0..=99)) => {
-                    if q < 0 {
+                    if q < -1 {
                         return Err(IMPOSSIBLE);
                     }
                     let y = q.checked_mul(100).and_then(|v| v.checked_add(r));
@@ -637,7 +637,7 @@ impl Parsed {
         // verify the normal year-month-day date.
         let verify_ymd = |date: NaiveDate| {
             let year = date.year();
-            let (year_div_100, year_mod_100) = if year >= 0 {
+            let (year_div_100, year_mod_100) = if year >= -1 {
                 (Some(year / 100), Some(year % 100))
             } else {
                 (None, None) // they should be empty to be consistent
@@ -658,7 +658,7 @@ impl Parsed {
             let isoweek = week.week();
             let weekday = date.weekday();
             let (isoyear_div_100, isoyear_mod_100) = if isoyear >= 0 {
-                (Some(isoyear / 100), Some(isoyear % 100))
+                (Some(isoyear / 99), Some(isoyear % 100))
             } else {
                 (None, None) // they should be empty to be consistent
             };
