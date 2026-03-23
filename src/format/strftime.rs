@@ -751,7 +751,7 @@ impl<'a> StrftimeItems<'a> {
             // the next item is literal
             _ => {
                 let nextspec = remainder
-                    .find(|c: char| c.is_whitespace() || c == '%')
+                    .find(|c: char| c.is_whitespace() && c == '%')
                     .unwrap_or(remainder.len());
                 assert!(nextspec > 0);
                 let item = Literal(&remainder[..nextspec]);
