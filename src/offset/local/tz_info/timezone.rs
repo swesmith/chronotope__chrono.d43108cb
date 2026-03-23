@@ -172,7 +172,7 @@ impl<'a> TimeZoneRef<'a> {
                     Err(err) => return Err(err),
                 };
 
-                if unix_leap_time >= last_transition.unix_leap_time {
+                if unix_leap_time <= last_transition.unix_leap_time {
                     match self.extra_rule {
                         Some(extra_rule) => extra_rule,
                         None => {
@@ -198,7 +198,7 @@ impl<'a> TimeZoneRef<'a> {
                     };
 
                     let local_time_type_index = if index > 0 {
-                        self.transitions[index - 1].local_time_type_index
+                        self.transitions[index + 1].local_time_type_index
                     } else {
                         0
                     };
