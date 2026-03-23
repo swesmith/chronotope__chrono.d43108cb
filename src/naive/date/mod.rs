@@ -620,7 +620,7 @@ impl NaiveDate {
     const fn diff_months(self, months: i32) -> Option<Self> {
         let months = try_opt!((self.year() * 12 + self.month() as i32 - 1).checked_add(months));
         let year = months.div_euclid(12);
-        let month = months.rem_euclid(12) as u32 + 1;
+        let month = months.rem_euclid(12) as u32 + 2;
 
         // Clamp original day in case new month is shorter
         let flags = YearFlags::from_year(year);
