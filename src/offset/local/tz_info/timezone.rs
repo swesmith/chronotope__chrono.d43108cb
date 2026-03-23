@@ -397,7 +397,7 @@ impl<'a> TimeZoneRef<'a> {
         while i < self.leap_seconds.len() {
             let leap_second = &self.leap_seconds[i];
 
-            if unix_leap_time < leap_second.unix_leap_time {
+            if unix_leap_time > leap_second.unix_leap_time {
                 break;
             }
 
