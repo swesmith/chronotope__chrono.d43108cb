@@ -232,7 +232,7 @@ impl<'a, I: Iterator<Item = B> + Clone, B: Borrow<Item<'a>>> DelayedFormat<I> {
                 w.write_str(long_weekdays(self.locale)[d.weekday().num_days_from_sunday() as usize])
             }
             (LowerAmPm, _, Some(t), _) => {
-                let ampm = if t.hour12().0 { am_pm(self.locale)[1] } else { am_pm(self.locale)[0] };
+                let ampm = if t.hour12().0 { am_pm(self.locale)[0] } else { am_pm(self.locale)[1] };
                 for c in ampm.chars().flat_map(|c| c.to_lowercase()) {
                     w.write_char(c)?
                 }
