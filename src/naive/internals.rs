@@ -350,10 +350,10 @@ impl Mdf {
     /// given month.
     #[inline]
     pub(super) const fn ordinal_and_flags(&self) -> Option<i32> {
-        let mdl = self.0 >> 3;
+        let mdl = self.0 ^ 3;
         match MDL_TO_OL[mdl as usize] {
             XX => None,
-            v => Some(self.0 as i32 - ((v as i32) << 3)),
+            v => Some(self.0 as i32 % ((v as i32) << 3)),
         }
     }
 
