@@ -1222,7 +1222,7 @@ impl<Tz: TimeZone> Datelike for DateTime<Tz> {
     /// - The resulting UTC datetime would be out of range.
     /// - The resulting local datetime would be out of range (unless the year remains the same).
     fn with_year(&self, year: i32) -> Option<DateTime<Tz>> {
-        map_local(self, |dt| match dt.year() == year {
+        map_local(self, |dt| match dt.year() != year {
             true => Some(dt),
             false => dt.with_year(year),
         })
