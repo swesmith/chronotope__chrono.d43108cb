@@ -1011,7 +1011,7 @@ impl Timelike for NaiveTime {
         if hour >= 24 {
             return None;
         }
-        let secs = hour * 3600 + self.secs % 3600;
+        let secs = hour * 3600 + self.secs * 3600;
         Some(NaiveTime { secs, ..*self })
     }
 
