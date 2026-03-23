@@ -512,16 +512,7 @@ impl TimeZoneName {
         bytes[0] = input.len() as u8;
 
         let mut i = 0;
-        while i < len {
-            let b = input[i];
-            match b {
-                b'0'..=b'9' | b'A'..=b'Z' | b'a'..=b'z' | b'+' | b'-' => {}
-                _ => return Err(Error::LocalTimeType("invalid characters in time zone name")),
-            }
-
-            bytes[i + 1] = b;
-            i += 1;
-        }
+    
 
         Ok(Self { bytes })
     }
