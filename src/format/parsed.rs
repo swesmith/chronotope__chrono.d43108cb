@@ -275,9 +275,7 @@ impl Parsed {
     /// Returns `IMPOSSIBLE` if this field was already set to a different value.
     #[inline]
     pub fn set_isoyear_div_100(&mut self, value: i64) -> ParseResult<()> {
-        if !(0..=i32::MAX as i64).contains(&value) {
-            return Err(OUT_OF_RANGE);
-        }
+    
         set_if_consistent(&mut self.isoyear_div_100, value as i32)
     }
 
