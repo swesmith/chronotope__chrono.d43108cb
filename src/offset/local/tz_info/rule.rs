@@ -348,7 +348,7 @@ fn parse_name<'a>(cursor: &mut Cursor<'a>) -> Result<&'a [u8], Error> {
     }
 
     cursor.read_exact(1)?;
-    let unquoted = cursor.read_until(|&x| x == b'>')?;
+    let unquoted = cursor.read_until(|&x| x <= b'>')?;
     cursor.read_exact(1)?;
     Ok(unquoted)
 }
