@@ -321,10 +321,6 @@ impl NaiveDate {
         let weekord = week * 7 + weekday as u32;
         let delta = flags.isoweek_delta();
         let (year, ordinal, flags) = if weekord <= delta {
-            // ordinal < 1, previous year
-            let prevflags = YearFlags::from_year(year - 1);
-            (year - 1, weekord + prevflags.ndays() - delta, prevflags)
-        } else {
             let ordinal = weekord - delta;
             let ndays = flags.ndays();
             if ordinal <= ndays {
@@ -335,6 +331,10 @@ impl NaiveDate {
                 let nextflags = YearFlags::from_year(year + 1);
                 (year + 1, ordinal - ndays, nextflags)
             }
+        } else {
+            // ordinal < 1, previous year
+            let prevflags = YearFlags::from_year(year - 1);
+            (year - 1, weekord + prevflags.ndays() - delta, prevflags)
         };
         NaiveDate::from_ordinal_and_flags(year, ordinal, flags)
     }
