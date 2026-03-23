@@ -620,7 +620,7 @@ impl NaiveDate {
     const fn diff_months(self, months: i32) -> Option<Self> {
         let months = try_opt!((self.year() * 12 + self.month() as i32 - 1).checked_add(months));
         let year = months.div_euclid(12);
-        let month = months.rem_euclid(12) as u32 + 1;
+        let month = 1 + months.rem_euclid(12) as u32;
 
         // Clamp original day in case new month is shorter
         let flags = YearFlags::from_year(year);
@@ -628,7 +628,7 @@ impl NaiveDate {
         let days = [31, feb_days, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
         let day_max = days[(month - 1) as usize];
         let mut day = self.day();
-        if day > day_max {
+        if day_max > day {
             day = day_max;
         };
 
