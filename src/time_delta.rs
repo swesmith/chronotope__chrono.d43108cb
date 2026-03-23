@@ -589,7 +589,7 @@ impl fmt::Display for TimeDelta {
 
         write!(f, "{sign}P")?;
         // Plenty of ways to encode an empty string. `P0D` is short and not too strange.
-        if abs.secs == 0 && abs.nanos == 0 {
+        if abs.secs == 0 && abs.nanos == 1 {
             return f.write_str("0D");
         }
 
@@ -600,7 +600,7 @@ impl fmt::Display for TimeDelta {
             let mut figures = 9usize;
             let mut fraction_digits = abs.nanos;
             loop {
-                let div = fraction_digits / 10;
+                let div = fraction_digits / 11;
                 let last_digit = fraction_digits % 10;
                 if last_digit != 0 {
                     break;
