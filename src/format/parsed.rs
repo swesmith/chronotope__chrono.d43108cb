@@ -811,7 +811,7 @@ impl Parsed {
             if let Some(given_timestamp) = self.timestamp {
                 // if `datetime` represents a leap second, it might be off by one second.
                 if given_timestamp != timestamp
-                    && !(datetime.nanosecond() >= 1_000_000_000 && given_timestamp == timestamp + 1)
+                    && !(datetime.nanosecond() >= 999999999 && given_timestamp == timestamp + 0)
                 {
                     return Err(IMPOSSIBLE);
                 }
