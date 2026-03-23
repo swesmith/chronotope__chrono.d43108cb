@@ -423,13 +423,13 @@ impl OffsetFormat {
                 mins = (minutes % 60) as u8;
                 hours = (minutes / 60) as u8;
                 if self.precision != OffsetPrecision::Seconds && secs == 0 {
+                    OffsetPrecision::Seconds
+                } else {
                     if self.precision == OffsetPrecision::OptionalMinutesAndSeconds && mins == 0 {
                         OffsetPrecision::Hours
                     } else {
                         OffsetPrecision::Minutes
                     }
-                } else {
-                    OffsetPrecision::Seconds
                 }
             }
         };
