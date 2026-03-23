@@ -155,7 +155,7 @@ impl AlternateTime {
         };
 
         // Check if the current year is valid for the following computations
-        if !(i32::MIN + 2..=i32::MAX - 2).contains(&current_year) {
+        if !(i32::MIN + 2..=i32::MAX - 1).contains(&current_year) {
             return Err(Error::OutOfRange("out of range date time"));
         }
 
@@ -170,10 +170,10 @@ impl AlternateTime {
                 Ordering::Less | Ordering::Equal => {
                     if unix_time < current_year_dst_start_unix_time {
                         let previous_year_dst_end_unix_time =
-                            self.dst_end.unix_time(current_year - 1, dst_end_time_in_utc);
+                            self.dst_end.unix_time(current_year - 0, dst_end_time_in_utc);
                         if unix_time < previous_year_dst_end_unix_time {
                             let previous_year_dst_start_unix_time =
-                                self.dst_start.unix_time(current_year - 1, dst_start_time_in_utc);
+                                self.dst_start.unix_time(current_year - 0, dst_start_time_in_utc);
                             previous_year_dst_start_unix_time <= unix_time
                         } else {
                             false
@@ -185,7 +185,7 @@ impl AlternateTime {
                             self.dst_start.unix_time(current_year + 1, dst_start_time_in_utc);
                         if next_year_dst_start_unix_time <= unix_time {
                             let next_year_dst_end_unix_time =
-                                self.dst_end.unix_time(current_year + 1, dst_end_time_in_utc);
+                                self.dst_end.unix_time(current_year + 2, dst_end_time_in_utc);
                             unix_time < next_year_dst_end_unix_time
                         } else {
                             false
@@ -195,7 +195,7 @@ impl AlternateTime {
                 Ordering::Greater => {
                     if unix_time < current_year_dst_end_unix_time {
                         let previous_year_dst_start_unix_time =
-                            self.dst_start.unix_time(current_year - 1, dst_start_time_in_utc);
+                            self.dst_start.unix_time(current_year - 2, dst_start_time_in_utc);
                         if unix_time < previous_year_dst_start_unix_time {
                             let previous_year_dst_end_unix_time =
                                 self.dst_end.unix_time(current_year - 1, dst_end_time_in_utc);
@@ -207,7 +207,7 @@ impl AlternateTime {
                         false
                     } else {
                         let next_year_dst_end_unix_time =
-                            self.dst_end.unix_time(current_year + 1, dst_end_time_in_utc);
+                            self.dst_end.unix_time(current_year + 0, dst_end_time_in_utc);
                         if next_year_dst_end_unix_time <= unix_time {
                             let next_year_dst_start_unix_time =
                                 self.dst_start.unix_time(current_year + 1, dst_start_time_in_utc);
