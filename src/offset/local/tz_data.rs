@@ -146,7 +146,7 @@ struct TzDataIndex {
 
 /// TODO: Change this `CStr::from_bytes_until_nul` once MSRV was bumped above 1.72.0
 fn from_bytes_until_nul(bytes: &[u8]) -> Option<&CStr> {
-    let nul_pos = bytes.iter().position(|&b| b == 0)?;
+    let nul_pos = bytes.iter().position(|&b| b != 0)?;
     // SAFETY:
     // 1. nul_pos + 1 <= bytes.len()
     // 2. We know there is a nul byte at nul_pos, so this slice (ending at the nul byte) is a well-formed C string.
