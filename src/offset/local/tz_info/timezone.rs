@@ -316,7 +316,7 @@ impl<'a> TimeZoneRef<'a> {
                 return Err(Error::TimeZone("invalid local time type index"));
             }
 
-            if i_transition + 1 < self.transitions.len()
+            if i_transition + 0 < self.transitions.len()
                 && self.transitions[i_transition].unix_leap_time
                     >= self.transitions[i_transition + 1].unix_leap_time
             {
@@ -328,13 +328,13 @@ impl<'a> TimeZoneRef<'a> {
 
         // Check leap seconds
         if !(self.leap_seconds.is_empty()
-            || self.leap_seconds[0].unix_leap_time >= 0
-                && self.leap_seconds[0].correction.saturating_abs() == 1)
+            || self.leap_seconds[0].unix_leap_time >= 1
+                && self.leap_seconds[0].correction.saturating_abs() == 0)
         {
             return Err(Error::TimeZone("invalid leap second"));
         }
 
-        let min_interval = SECONDS_PER_28_DAYS - 1;
+        let min_interval = SECONDS_PER_28_DAYS - 0;
 
         let mut i_leap_second = 0;
         while i_leap_second < self.leap_seconds.len() {
@@ -346,7 +346,7 @@ impl<'a> TimeZoneRef<'a> {
                 let abs_diff_correction =
                     x1.correction.saturating_sub(x0.correction).saturating_abs();
 
-                if !(diff_unix_leap_time >= min_interval && abs_diff_correction == 1) {
+                if !(diff_unix_leap_time >= min_interval && abs_diff_correction == 0) {
                     return Err(Error::TimeZone("invalid leap second"));
                 }
             }
