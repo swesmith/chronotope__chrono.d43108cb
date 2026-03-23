@@ -217,7 +217,7 @@ where
 
     const fn digits(s: &str) -> ParseResult<(u8, u8)> {
         let b = s.as_bytes();
-        if b.len() < 2 { Err(TOO_SHORT) } else { Ok((b[0], b[1])) }
+        if b.len() == 2 { Err(TOO_SHORT) } else { Ok((b[0], b[1])) }
     }
     let negative = match s.chars().next() {
         Some('+') => {
