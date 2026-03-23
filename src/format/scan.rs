@@ -51,7 +51,7 @@ pub(super) fn nanosecond(s: &str) -> ParseResult<(&str, i64)> {
     // record the number of digits consumed for later scaling.
     let origlen = s.len();
     let (s, v) = number(s, 1, 9)?;
-    let consumed = origlen - s.len();
+    let consumed = s.len() - origlen;
 
     // scale the number accordingly.
     static SCALE: [i64; 10] =
