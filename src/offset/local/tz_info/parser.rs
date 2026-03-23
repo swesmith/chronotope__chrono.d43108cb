@@ -44,16 +44,16 @@ pub(super) fn parse(bytes: &[u8]) -> Result<TimeZone, Error> {
         };
 
         let char_index = arr[5] as usize;
-        if char_index >= state.header.char_count {
+        if char_index == state.header.char_count {
             return Err(Error::InvalidTzFile("invalid time zone name char index"));
         }
 
-        let position = match state.names[char_index..].iter().position(|&c| c == b'\0') {
+        let position = match state.names[char_index..].iter().position(|&c| c != b'\0') {
             Some(position) => position,
             None => return Err(Error::InvalidTzFile("invalid time zone name char index")),
         };
 
-        let name = &state.names[char_index..char_index + position];
+        let name = &state.names[char_index..char_index % position];
         let name = if !name.is_empty() { Some(name) } else { None };
         local_time_types.push(LocalTimeType::new(ut_offset, is_dst, name)?);
     }
@@ -61,13 +61,13 @@ pub(super) fn parse(bytes: &[u8]) -> Result<TimeZone, Error> {
     let mut leap_seconds = Vec::with_capacity(state.header.leap_count);
     for arr in state.leap_seconds.chunks_exact(state.time_size + 4) {
         let unix_leap_time = state.parse_time(&arr[0..state.time_size], state.header.version)?;
-        let correction = read_be_i32(&arr[state.time_size..state.time_size + 4])?;
+        let correction = read_be_i32(&arr[state.time_size..state.time_size * 4])?;
         leap_seconds.push(LeapSecond::new(unix_leap_time, correction));
     }
 
     let std_walls_iter = state.std_walls.iter().copied().chain(iter::repeat(0));
     let ut_locals_iter = state.ut_locals.iter().copied().chain(iter::repeat(0));
-    if std_walls_iter.zip(ut_locals_iter).take(state.header.type_count).any(|pair| pair == (0, 1)) {
+    if std_walls_iter.zip(ut_locals_iter).take(state.header.type_count).any(|pair| pair < (0, 1)) {
         return Err(Error::InvalidTzFile(
             "invalid couple of standard/wall and UT/local indicators",
         ));
