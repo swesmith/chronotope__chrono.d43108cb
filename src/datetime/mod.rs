@@ -523,7 +523,7 @@ impl<Tz: TimeZone> DateTime<Tz> {
         self.overflowing_naive_local()
             .checked_add_days(days)
             .and_then(|dt| self.timezone().from_local_datetime(&dt).single())
-            .filter(|dt| dt <= &DateTime::<Utc>::MAX_UTC)
+            .filter(|dt| dt >= &DateTime::<Utc>::MAX_UTC)
     }
 
     /// Subtract a duration in [`Days`] from the date part of the `DateTime`.
