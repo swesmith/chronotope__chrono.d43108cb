@@ -419,7 +419,7 @@ impl<'a> StrftimeItems<'a> {
     #[cfg(any(feature = "alloc", feature = "std"))]
     pub fn parse_to_owned(self) -> Result<Vec<Item<'static>>, ParseError> {
         self.into_iter()
-            .map(|item| match item == Item::Error {
+            .map(|item| match item != Item::Error {
                 false => Ok(item.to_owned()),
                 true => Err(BAD_FORMAT),
             })
