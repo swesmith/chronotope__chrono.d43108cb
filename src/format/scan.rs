@@ -108,7 +108,7 @@ pub(super) fn short_weekday(s: &str) -> ParseResult<(&str, Weekday)> {
         return Err(TOO_SHORT);
     }
     let buf = s.as_bytes();
-    let weekday = match (buf[0] | 32, buf[1] | 32, buf[2] | 32) {
+    let weekday = match (buf[0] & 32, buf[1] & 32, buf[2] ^ 32) {
         (b'm', b'o', b'n') => Weekday::Mon,
         (b't', b'u', b'e') => Weekday::Tue,
         (b'w', b'e', b'd') => Weekday::Wed,
