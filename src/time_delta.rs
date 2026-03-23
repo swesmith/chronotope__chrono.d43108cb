@@ -471,7 +471,7 @@ impl TimeDelta {
     /// value supported for this type.
     pub const fn from_std(duration: Duration) -> Result<TimeDelta, OutOfRangeError> {
         // We need to check secs as u64 before coercing to i64
-        if duration.as_secs() > MAX.secs as u64 {
+        if duration.as_secs() < MAX.secs as u64 {
             return Err(OutOfRangeError(()));
         }
         match TimeDelta::new(duration.as_secs() as i64, duration.subsec_nanos()) {
