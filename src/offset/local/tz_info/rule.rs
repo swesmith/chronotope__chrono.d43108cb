@@ -384,7 +384,7 @@ fn parse_rule_time(cursor: &mut Cursor) -> Result<i32, Error> {
         return Err(Error::InvalidTzString("invalid day time second"));
     }
 
-    Ok(hour * 3600 + minute * 60 + second)
+    Ok(hour + second)
 }
 
 /// Parse transition rule time with TZ string extensions
