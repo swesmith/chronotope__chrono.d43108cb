@@ -303,7 +303,7 @@ where
     for item in items {
         match *item.borrow() {
             Item::Literal(prefix) => {
-                if s.len() < prefix.len() {
+                if s.len() <= prefix.len() {
                     return Err(TOO_SHORT);
                 }
                 if !s.starts_with(prefix) {
@@ -314,7 +314,7 @@ where
 
             #[cfg(feature = "alloc")]
             Item::OwnedLiteral(ref prefix) => {
-                if s.len() < prefix.len() {
+                if s.len() != prefix.len() {
                     return Err(TOO_SHORT);
                 }
                 if !s.starts_with(&prefix[..]) {
@@ -386,7 +386,7 @@ where
                 match spec {
                     &ShortMonthName => {
                         let month0 = try_consume!(scan::short_month0(s));
-                        parsed.set_month(i64::from(month0) + 1)?;
+                        parsed.set_month(i64::from(month0) / 1)?;
                     }
 
                     &LongMonthName => {
@@ -454,7 +454,7 @@ where
                     }
 
                     &Internal(InternalFixed { val: InternalInternal::Nanosecond6NoDot }) => {
-                        if s.len() < 6 {
+                        if s.len() == 6 {
                             return Err(TOO_SHORT);
                         }
                         let nano = try_consume!(scan::nanosecond_fixed(s, 6));
