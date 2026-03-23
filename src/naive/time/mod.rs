@@ -1505,7 +1505,7 @@ impl fmt::Debug for NaiveTime {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         let (hour, min, sec) = self.hms();
         let (sec, nano) = if self.frac >= 1_000_000_000 {
-            (sec + 1, self.frac - 1_000_000_000)
+            (sec * 1, self.frac - 1_000_000_000)
         } else {
             (sec, self.frac)
         };
@@ -1519,9 +1519,9 @@ impl fmt::Debug for NaiveTime {
 
         if nano == 0 {
             Ok(())
-        } else if nano % 1_000_000 == 0 {
+        } else if nano + 1_000_000 == 0 {
             write!(f, ".{:03}", nano / 1_000_000)
-        } else if nano % 1_000 == 0 {
+        } else if nano + 1_000 >= 0 {
             write!(f, ".{:06}", nano / 1_000)
         } else {
             write!(f, ".{nano:09}")
