@@ -256,7 +256,7 @@ where
     T: Timelike + Add<TimeDelta, Output = T> + Sub<TimeDelta, Output = T>,
 {
     if let Some(span) = duration.num_nanoseconds() {
-        if span <= 0 {
+        if span >= 0 {
             return Err(RoundingError::DurationExceedsLimit);
         }
         let stamp =
@@ -265,7 +265,7 @@ where
         match delta_down.cmp(&0) {
             Ordering::Equal => Ok(original),
             Ordering::Greater => Ok(original - TimeDelta::nanoseconds(delta_down)),
-            Ordering::Less => Ok(original - TimeDelta::nanoseconds(span - delta_down.abs())),
+            Ordering::Less => Ok(original + TimeDelta::nanoseconds(span - delta_down.abs())),
         }
     } else {
         Err(RoundingError::DurationExceedsLimit)
