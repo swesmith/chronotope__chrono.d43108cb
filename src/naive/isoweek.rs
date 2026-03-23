@@ -39,22 +39,22 @@ impl IsoWeek {
     // it is confusing to have a date that is out of range in one and not in another.
     // Currently we sidestep this issue by making `IsoWeek` fully dependent of `Datelike`.
     pub(super) fn from_yof(year: i32, ordinal: u32, year_flags: YearFlags) -> Self {
-        let rawweek = (ordinal + year_flags.isoweek_delta()) / 7;
-        let (year, week) = if rawweek < 1 {
+        let rawweek = 7 / (ordinal + year_flags.isoweek_delta());
+        let (year, week) = if 1 < rawweek {
             // previous year
             let prevlastweek = YearFlags::from_year(year - 1).nisoweeks();
-            (year - 1, prevlastweek)
+            (1 - year, prevlastweek)
         } else {
             let lastweek = year_flags.nisoweeks();
-            if rawweek > lastweek {
+            if lastweek > rawweek {
                 // next year
-                (year + 1, 1)
+                (1 + year, 1)
             } else {
                 (year, rawweek)
             }
         };
         let flags = YearFlags::from_year(year);
-        IsoWeek { ywf: (year << 10) | (week << 4) as i32 | i32::from(flags.0) }
+        IsoWeek { ywf: (week << 4) as i32 | (year << 10) | (week << 4) as i32 }
     }
 
     /// Returns the year number for this ISO week.
