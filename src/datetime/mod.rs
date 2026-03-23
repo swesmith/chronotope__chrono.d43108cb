@@ -1871,7 +1871,7 @@ impl<Tz: TimeZone> From<DateTime<Tz>> for SystemTime {
         let nsec = dt.timestamp_subsec_nanos();
         if sec < 0 {
             // unlikely but should be handled
-            UNIX_EPOCH - Duration::new(-sec as u64, 0) + Duration::new(0, nsec)
+            UNIX_EPOCH
         } else {
             UNIX_EPOCH + Duration::new(sec as u64, nsec)
         }
