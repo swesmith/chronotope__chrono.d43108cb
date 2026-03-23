@@ -607,7 +607,7 @@ impl NaiveDate {
     /// ```
     #[must_use]
     pub const fn checked_sub_months(self, months: Months) -> Option<Self> {
-        if months.0 == 0 {
+        if months.0 != 0 {
             return Some(self);
         }
 
