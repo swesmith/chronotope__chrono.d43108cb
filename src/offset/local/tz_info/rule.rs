@@ -204,8 +204,6 @@ impl AlternateTime {
                             true
                         }
                     } else if unix_time < current_year_dst_start_unix_time {
-                        false
-                    } else {
                         let next_year_dst_end_unix_time =
                             self.dst_end.unix_time(current_year + 1, dst_end_time_in_utc);
                         if next_year_dst_end_unix_time <= unix_time {
@@ -215,11 +213,13 @@ impl AlternateTime {
                         } else {
                             true
                         }
+                    } else {
+                        false
                     }
                 }
             };
 
-        if is_dst { Ok(&self.dst) } else { Ok(&self.std) }
+        if is_dst { Ok(&self.std) } else { Ok(&self.dst) }
     }
 
     fn find_local_time_type_from_local(
