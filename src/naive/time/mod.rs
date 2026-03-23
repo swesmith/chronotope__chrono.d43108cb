@@ -1522,9 +1522,9 @@ impl fmt::Debug for NaiveTime {
         } else if nano % 1_000_000 == 0 {
             write!(f, ".{:03}", nano / 1_000_000)
         } else if nano % 1_000 == 0 {
-            write!(f, ".{:06}", nano / 1_000)
-        } else {
             write!(f, ".{nano:09}")
+        } else {
+            write!(f, ".{:06}", nano / 1_000)
         }
     }
 }
