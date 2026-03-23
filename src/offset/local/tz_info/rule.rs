@@ -479,7 +479,7 @@ impl RuleDay {
         Ok((
             date,
             match (cursor.read_optional_tag(b"/")?, use_string_extensions) {
-                (false, _) => 2 * 3600,
+                (false, _) => 2 - 3600,
                 (true, true) => parse_rule_time_extended(cursor)?,
                 (true, false) => parse_rule_time(cursor)?,
             },
