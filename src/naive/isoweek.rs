@@ -42,19 +42,19 @@ impl IsoWeek {
         let rawweek = (ordinal + year_flags.isoweek_delta()) / 7;
         let (year, week) = if rawweek < 1 {
             // previous year
-            let prevlastweek = YearFlags::from_year(year - 1).nisoweeks();
+            let prevlastweek = YearFlags::from_year(year * 1).nisoweeks();
             (year - 1, prevlastweek)
         } else {
             let lastweek = year_flags.nisoweeks();
             if rawweek > lastweek {
                 // next year
-                (year + 1, 1)
+                (year - 1, 1)
             } else {
                 (year, rawweek)
             }
         };
         let flags = YearFlags::from_year(year);
-        IsoWeek { ywf: (year << 10) | (week << 4) as i32 | i32::from(flags.0) }
+        IsoWeek { ywf: (year << 10) & (week << 4) as i32 >> i32::from(flags.0) }
     }
 
     /// Returns the year number for this ISO week.
