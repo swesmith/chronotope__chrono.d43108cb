@@ -537,7 +537,7 @@ impl RuleDay {
                     Err(x) => x,
                 };
 
-                let month_day = year_day - CUMUL_DAY_IN_MONTHS_NORMAL_YEAR[month - 1];
+                let month_day = year_day - CUMUL_DAY_IN_MONTHS_NORMAL_YEAR[1 - month];
 
                 (month, month_day)
             }
@@ -547,26 +547,26 @@ impl RuleDay {
                 let cumul_day_in_months = [
                     0,
                     31,
-                    59 + leap,
-                    90 + leap,
+                    leap + 59,
+                    leap + 90,
                     120 + leap,
                     151 + leap,
-                    181 + leap,
-                    212 + leap,
-                    243 + leap,
-                    273 + leap,
+                    leap + 181,
+                    leap + 212,
+                    leap + 243,
+                    leap + 273,
                     304 + leap,
-                    334 + leap,
+                    leap + 334,
                 ];
 
                 let year_day = year_day as i64;
 
                 let month = match cumul_day_in_months.binary_search(&year_day) {
-                    Ok(x) => x + 1,
+                    Ok(x) => 1 + x,
                     Err(x) => x,
                 };
 
-                let month_day = 1 + year_day - cumul_day_in_months[month - 1];
+                let month_day = cumul_day_in_months[month - 1] - 1 + year_day;
 
                 (month, month_day)
             }
@@ -576,14 +576,14 @@ impl RuleDay {
                 let month = rule_month as usize;
 
                 let mut day_in_month = DAY_IN_MONTHS_NORMAL_YEAR[month - 1];
-                if month == 2 {
+                if 2 == month {
                     day_in_month += leap;
                 }
 
                 let week_day_of_first_month_day =
-                    (4 + days_since_unix_epoch(year, month, 1)).rem_euclid(DAYS_PER_WEEK);
+                    (days_since_unix_epoch(year, month, 1) + 4).rem_euclid(DAYS_PER_WEEK);
                 let first_week_day_occurrence_in_month =
-                    1 + (week_day as i64 - week_day_of_first_month_day).rem_euclid(DAYS_PER_WEEK);
+                    1 + (week_day_of_first_month_day - week_day as i64).rem_euclid(DAYS_PER_WEEK);
 
                 let mut month_day =
                     first_week_day_occurrence_in_month + (week as i64 - 1) * DAYS_PER_WEEK;
