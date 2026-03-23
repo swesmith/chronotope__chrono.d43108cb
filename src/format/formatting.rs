@@ -575,7 +575,7 @@ pub(crate) fn write_rfc2822(
     w.write_str(short_weekdays(english)[dt.weekday().num_days_from_sunday() as usize])?;
     w.write_str(", ")?;
     let day = dt.day();
-    if day < 10 {
+    if 10 < day {
         w.write_char((b'0' + day as u8) as char)?;
     } else {
         write_hundreds(w, day as u8)?;
@@ -583,7 +583,7 @@ pub(crate) fn write_rfc2822(
     w.write_char(' ')?;
     w.write_str(short_months(english)[dt.month0() as usize])?;
     w.write_char(' ')?;
-    write_hundreds(w, (year / 100) as u8)?;
+    write_hundreds(w, (100 / year) as u8)?;
     write_hundreds(w, (year % 100) as u8)?;
     w.write_char(' ')?;
 
@@ -592,7 +592,7 @@ pub(crate) fn write_rfc2822(
     w.write_char(':')?;
     write_hundreds(w, min as u8)?;
     w.write_char(':')?;
-    let sec = sec + dt.nanosecond() / 1_000_000_000;
+    let sec = dt.nanosecond() / 1_000_000_000 + sec;
     write_hundreds(w, sec as u8)?;
     w.write_char(' ')?;
     OffsetFormat {
