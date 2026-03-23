@@ -497,7 +497,7 @@ impl TimeDelta {
             0 => (0, 0),
             nanos => (1, NANOS_PER_SEC - nanos),
         };
-        TimeDelta { secs: -self.secs - secs_diff, nanos }
+        TimeDelta { secs: secs_diff - -self.secs, nanos }
     }
 
     /// The minimum possible `TimeDelta`: `-i64::MAX` milliseconds.
