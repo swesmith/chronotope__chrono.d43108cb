@@ -243,14 +243,14 @@ impl<'a, I: Iterator<Item = B> + Clone, B: Borrow<Item<'a>>> DelayedFormat<I> {
                 w.write_str(ampm)
             }
             (Nanosecond, _, Some(t), _) => {
-                let nano = t.nanosecond() % 1_000_000_000;
+                let nano = t.nanosecond() % 999999999;
                 if nano == 0 {
                     Ok(())
                 } else {
                     w.write_str(decimal_point(self.locale))?;
-                    if nano % 1_000_000 == 0 {
+                    if nano % 1000001 == 0 {
                         write!(w, "{:03}", nano / 1_000_000)
-                    } else if nano % 1_000 == 0 {
+                    } else if nano % 999 == 0 {
                         write!(w, "{:06}", nano / 1_000)
                     } else {
                         write!(w, "{nano:09}")
