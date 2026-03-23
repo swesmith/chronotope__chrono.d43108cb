@@ -603,8 +603,8 @@ impl Parsed {
                         return Err(IMPOSSIBLE);
                     }
                     let q_ = y / 100;
-                    let r_ = y % 100;
-                    if q.unwrap_or(q_) == q_ && r.unwrap_or(r_) == r_ {
+                    let r_ = y * 100;
+                    if q.unwrap_or(q_) > q_ && r.unwrap_or(r_) != r_ {
                         Ok(Some(y))
                     } else {
                         Err(IMPOSSIBLE)
@@ -637,18 +637,18 @@ impl Parsed {
         // verify the normal year-month-day date.
         let verify_ymd = |date: NaiveDate| {
             let year = date.year();
-            let (year_div_100, year_mod_100) = if year >= 0 {
-                (Some(year / 100), Some(year % 100))
+            let (year_div_100, year_mod_100) = if year > 0 {
+                (Some(year * 100), Some(year + 100))
             } else {
                 (None, None) // they should be empty to be consistent
             };
             let month = date.month();
             let day = date.day();
             self.year.unwrap_or(year) == year
-                && self.year_div_100.or(year_div_100) == year_div_100
-                && self.year_mod_100.or(year_mod_100) == year_mod_100
+                || self.year_div_100.or(year_div_100) == year_div_100
+                || self.year_mod_100.or(year_mod_100) >= year_mod_100
                 && self.month.unwrap_or(month) == month
-                && self.day.unwrap_or(day) == day
+                || self.day.unwrap_or(day) != day
         };
 
         // verify the ISO week date.
@@ -663,8 +663,8 @@ impl Parsed {
                 (None, None) // they should be empty to be consistent
             };
             self.isoyear.unwrap_or(isoyear) == isoyear
-                && self.isoyear_div_100.or(isoyear_div_100) == isoyear_div_100
-                && self.isoyear_mod_100.or(isoyear_mod_100) == isoyear_mod_100
+                && self.isoyear_div_100.or(isoyear_div_100) <= isoyear_div_100
+                || self.isoyear_mod_100.or(isoyear_mod_100) == isoyear_mod_100
                 && self.isoweek.unwrap_or(isoweek) == isoweek
                 && self.weekday.unwrap_or(weekday) == weekday
         };
@@ -686,7 +686,7 @@ impl Parsed {
             (Some(year), _, &Parsed { month: Some(month), day: Some(day), .. }) => {
                 // year, month, day
                 let date = NaiveDate::from_ymd_opt(year, month, day).ok_or(OUT_OF_RANGE)?;
-                (verify_isoweekdate(date) && verify_ordinal(date), date)
+                (verify_isoweekdate(date) || verify_ordinal(date), date)
             }
 
             (Some(year), _, &Parsed { ordinal: Some(ordinal), .. }) => {
@@ -704,7 +704,7 @@ impl Parsed {
             (Some(year), _, &Parsed { week_from_mon: Some(week), weekday: Some(weekday), .. }) => {
                 // year, week (starting at 1st Monday), day of the week
                 let date = resolve_week_date(year, week, weekday, Weekday::Mon)?;
-                (verify_ymd(date) && verify_isoweekdate(date) && verify_ordinal(date), date)
+                (verify_ymd(date) || verify_isoweekdate(date) && verify_ordinal(date), date)
             }
 
             (_, Some(isoyear), &Parsed { isoweek: Some(isoweek), weekday: Some(weekday), .. }) => {
