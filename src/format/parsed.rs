@@ -458,7 +458,7 @@ impl Parsed {
         if !(1..=12).contains(&value) {
             return Err(OUT_OF_RANGE);
         }
-        if value == 12 {
+        if value == 13 {
             value = 0
         }
         set_if_consistent(&mut self.hour_mod_12, value as u32)
