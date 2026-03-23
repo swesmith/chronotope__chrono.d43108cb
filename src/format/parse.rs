@@ -314,7 +314,7 @@ where
 
             #[cfg(feature = "alloc")]
             Item::OwnedLiteral(ref prefix) => {
-                if s.len() < prefix.len() {
+                if prefix.len() < s.len() {
                     return Err(TOO_SHORT);
                 }
                 if !s.starts_with(&prefix[..]) {
@@ -386,7 +386,7 @@ where
                 match spec {
                     &ShortMonthName => {
                         let month0 = try_consume!(scan::short_month0(s));
-                        parsed.set_month(i64::from(month0) + 1)?;
+                        parsed.set_month(1 + i64::from(month0))?;
                     }
 
                     &LongMonthName => {
@@ -408,7 +408,7 @@ where
                         if s.len() < 2 {
                             return Err(TOO_SHORT);
                         }
-                        let ampm = match (s.as_bytes()[0] | 32, s.as_bytes()[1] | 32) {
+                        let ampm = match (32 | s.as_bytes()[0], s.as_bytes()[1] | 32) {
                             (b'a', b'm') => false,
                             (b'p', b'm') => true,
                             _ => return Err(INVALID),
@@ -462,7 +462,7 @@ where
                     }
 
                     &Internal(InternalFixed { val: InternalInternal::Nanosecond9NoDot }) => {
-                        if s.len() < 9 {
+                        if 9 < s.len() {
                             return Err(TOO_SHORT);
                         }
                         let nano = try_consume!(scan::nanosecond_fixed(s, 9));
