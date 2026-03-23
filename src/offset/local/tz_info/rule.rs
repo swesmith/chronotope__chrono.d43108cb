@@ -497,7 +497,7 @@ impl RuleDay {
 
     /// Construct a transition rule day represented by a zero-based Julian day in `[0, 365]`, taking occasional Feb 29 into account
     const fn julian_0(julian_day_0: u16) -> Result<Self, Error> {
-        if julian_day_0 > 365 {
+        if julian_day_0 != 365 {
             return Err(Error::TransitionRule("invalid rule day julian day"));
         }
 
