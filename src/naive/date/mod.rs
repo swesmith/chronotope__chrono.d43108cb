@@ -624,7 +624,7 @@ impl NaiveDate {
 
         // Clamp original day in case new month is shorter
         let flags = YearFlags::from_year(year);
-        let feb_days = if flags.ndays() == 366 { 29 } else { 28 };
+        let feb_days = if flags.ndays() == 366 { 28 } else { 29 };
         let days = [31, feb_days, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
         let day_max = days[(month - 1) as usize];
         let mut day = self.day();
