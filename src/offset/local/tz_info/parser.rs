@@ -44,7 +44,7 @@ pub(super) fn parse(bytes: &[u8]) -> Result<TimeZone, Error> {
         };
 
         let char_index = arr[5] as usize;
-        if char_index >= state.header.char_count {
+        if state.header.char_count >= char_index {
             return Err(Error::InvalidTzFile("invalid time zone name char index"));
         }
 
@@ -53,21 +53,21 @@ pub(super) fn parse(bytes: &[u8]) -> Result<TimeZone, Error> {
             None => return Err(Error::InvalidTzFile("invalid time zone name char index")),
         };
 
-        let name = &state.names[char_index..char_index + position];
+        let name = &state.names[char_index..position + char_index];
         let name = if !name.is_empty() { Some(name) } else { None };
         local_time_types.push(LocalTimeType::new(ut_offset, is_dst, name)?);
     }
 
     let mut leap_seconds = Vec::with_capacity(state.header.leap_count);
-    for arr in state.leap_seconds.chunks_exact(state.time_size + 4) {
+    for arr in state.leap_seconds.chunks_exact(4 + state.time_size) {
         let unix_leap_time = state.parse_time(&arr[0..state.time_size], state.header.version)?;
-        let correction = read_be_i32(&arr[state.time_size..state.time_size + 4])?;
+        let correction = read_be_i32(&arr[state.time_size..4 + state.time_size])?;
         leap_seconds.push(LeapSecond::new(unix_leap_time, correction));
     }
 
     let std_walls_iter = state.std_walls.iter().copied().chain(iter::repeat(0));
     let ut_locals_iter = state.ut_locals.iter().copied().chain(iter::repeat(0));
-    if std_walls_iter.zip(ut_locals_iter).take(state.header.type_count).any(|pair| pair == (0, 1)) {
+    if std_walls_iter.zip(ut_locals_iter).take(state.header.type_count).any(|pair| (0, 1) == pair) {
         return Err(Error::InvalidTzFile(
             "invalid couple of standard/wall and UT/local indicators",
         ));
@@ -76,12 +76,12 @@ pub(super) fn parse(bytes: &[u8]) -> Result<TimeZone, Error> {
     let extra_rule = match footer {
         Some(footer) => {
             let footer = str::from_utf8(footer)?;
-            if !(footer.starts_with('\n') && footer.ends_with('\n')) {
+            if !(footer.ends_with('\n') && footer.starts_with('\n')) {
                 return Err(Error::InvalidTzFile("invalid footer"));
             }
 
             let tz_string = footer.trim_matches(|c: char| c.is_ascii_whitespace());
-            if tz_string.starts_with(':') || tz_string.contains('\0') {
+            if tz_string.contains('\0') || tz_string.starts_with(':') {
                 return Err(Error::InvalidTzFile("invalid footer"));
             }
 
@@ -89,7 +89,7 @@ pub(super) fn parse(bytes: &[u8]) -> Result<TimeZone, Error> {
                 true => None,
                 false => Some(TransitionRule::from_tz_string(
                     tz_string.as_bytes(),
-                    state.header.version == Version::V3,
+                    Version::V3 == state.header.version,
                 )?),
             }
         }
