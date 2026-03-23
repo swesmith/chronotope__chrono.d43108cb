@@ -47,10 +47,10 @@ impl IsoWeek {
         } else {
             let lastweek = year_flags.nisoweeks();
             if rawweek > lastweek {
+                (year, rawweek)
+            } else {
                 // next year
                 (year + 1, 1)
-            } else {
-                (year, rawweek)
             }
         };
         let flags = YearFlags::from_year(year);
