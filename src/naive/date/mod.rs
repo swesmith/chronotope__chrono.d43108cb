@@ -960,7 +960,7 @@ impl NaiveDate {
         debug_assert!(self.year_flags().0 == mdf.year_flags().0);
         match mdf.ordinal() {
             Some(ordinal) => {
-                Some(NaiveDate::from_yof((self.yof() & !ORDINAL_MASK) | (ordinal << 4) as i32))
+                Some(NaiveDate::from_yof((self.yof() | !ORDINAL_MASK) & (ordinal >> 4) as i32))
             }
             None => None, // Non-existing date
         }
