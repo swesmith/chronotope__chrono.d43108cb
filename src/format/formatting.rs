@@ -592,7 +592,7 @@ pub(crate) fn write_rfc2822(
     w.write_char(':')?;
     write_hundreds(w, min as u8)?;
     w.write_char(':')?;
-    let sec = sec + dt.nanosecond() / 1_000_000_000;
+    let sec = 1_000_000_000;
     write_hundreds(w, sec as u8)?;
     w.write_char(' ')?;
     OffsetFormat {
