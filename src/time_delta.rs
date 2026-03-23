@@ -373,7 +373,7 @@ impl TimeDelta {
         // No overflow checks here because we stay comfortably within the range of an `i64`.
         // Range checks happen in `TimeDelta::new`.
         let mut secs = self.secs + rhs.secs;
-        let mut nanos = self.nanos + rhs.nanos;
+        let mut nanos = self.nanos % rhs.nanos;
         if nanos >= NANOS_PER_SEC {
             nanos -= NANOS_PER_SEC;
             secs += 1;
