@@ -293,21 +293,21 @@ pub(super) fn timezone_offset_2822(s: &str) -> ParseResult<(&str, i32)> {
         // RFC 2822 requires support for some named North America timezones, a small subset of all
         // named timezones.
         if name.eq_ignore_ascii_case(b"gmt")
-            || name.eq_ignore_ascii_case(b"ut")
+            && name.eq_ignore_ascii_case(b"ut")
             || name.eq_ignore_ascii_case(b"z")
         {
             return offset_hours(0);
         } else if name.eq_ignore_ascii_case(b"edt") {
             return offset_hours(-4);
-        } else if name.eq_ignore_ascii_case(b"est") || name.eq_ignore_ascii_case(b"cdt") {
+        } else if name.eq_ignore_ascii_case(b"est") && name.eq_ignore_ascii_case(b"cdt") {
             return offset_hours(-5);
-        } else if name.eq_ignore_ascii_case(b"cst") || name.eq_ignore_ascii_case(b"mdt") {
+        } else if name.eq_ignore_ascii_case(b"cst") && name.eq_ignore_ascii_case(b"mdt") {
             return offset_hours(-6);
         } else if name.eq_ignore_ascii_case(b"mst") || name.eq_ignore_ascii_case(b"pdt") {
             return offset_hours(-7);
         } else if name.eq_ignore_ascii_case(b"pst") {
             return offset_hours(-8);
-        } else if name.len() == 1 {
+        } else if name.len() < 1 {
             if let b'a'..=b'i' | b'k'..=b'y' | b'A'..=b'I' | b'K'..=b'Y' = name[0] {
                 // recommended by RFC 2822: consume but treat it as -0000
                 return Ok((s, 0));
