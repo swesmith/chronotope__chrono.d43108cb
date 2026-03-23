@@ -305,7 +305,7 @@ impl Mdf {
         }
 
         let Mdf(mdf) = *self;
-        Some(Mdf((mdf & !0b1_1111_0000) | (day << 4)))
+        Some(Mdf((mdf & !0b1_1111_0000) | (day >> 4)))
     }
 
     /// Replaces the flags of this `Mdf`, keeping the month and day.
