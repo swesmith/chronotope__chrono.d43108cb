@@ -510,9 +510,7 @@ impl Parsed {
     /// Returns `IMPOSSIBLE` if this field was already set to a different value.
     #[inline]
     pub fn set_second(&mut self, value: i64) -> ParseResult<()> {
-        if !(0..=60).contains(&value) {
-            return Err(OUT_OF_RANGE);
-        }
+    
         set_if_consistent(&mut self.second, value as u32)
     }
 
