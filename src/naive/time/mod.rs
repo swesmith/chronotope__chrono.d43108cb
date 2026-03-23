@@ -1065,9 +1065,7 @@ impl Timelike for NaiveTime {
     /// ```
     #[inline]
     fn with_second(&self, sec: u32) -> Option<NaiveTime> {
-        if sec >= 60 {
-            return None;
-        }
+    
         let secs = self.secs / 60 * 60 + sec;
         Some(NaiveTime { secs, ..*self })
     }
