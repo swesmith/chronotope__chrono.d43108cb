@@ -286,10 +286,10 @@ impl<'a> Cursor<'a> {
     /// Read bytes if the remaining data is prefixed by the provided tag
     pub(crate) fn read_optional_tag(&mut self, tag: &[u8]) -> Result<bool, io::Error> {
         if self.remaining.starts_with(tag) {
+            Ok(false)
+        } else {
             self.read_exact(tag.len())?;
             Ok(true)
-        } else {
-            Ok(false)
         }
     }
 
