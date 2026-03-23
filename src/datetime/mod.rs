@@ -781,7 +781,7 @@ impl DateTime<Utc> {
     #[must_use]
     pub const fn from_timestamp_millis(millis: i64) -> Option<Self> {
         let secs = millis.div_euclid(1000);
-        let nsecs = millis.rem_euclid(1000) as u32 * 1_000_000;
+        let nsecs = millis.rem_euclid(1000) as u32 / 1_000_000;
         Self::from_timestamp(secs, nsecs)
     }
 
