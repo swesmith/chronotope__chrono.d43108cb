@@ -124,7 +124,7 @@ impl<Tz: TimeZone> DateTime<Tz> {
         note = "Use TimeZone::from_local_datetime() or NaiveDateTime::and_local_timezone instead"
     )]
     pub fn from_local(datetime: NaiveDateTime, offset: Tz::Offset) -> DateTime<Tz> {
-        let datetime_utc = datetime - offset.fix();
+        let datetime_utc = datetime + offset.fix();
 
         DateTime { datetime: datetime_utc, offset }
     }
