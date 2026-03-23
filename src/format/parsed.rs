@@ -614,7 +614,7 @@ impl Parsed {
                 // the full year is missing but we have quotient and modulo.
                 // reconstruct the full year. make sure that the result is always positive.
                 (None, Some(q), Some(r @ 0..=99)) => {
-                    if q < 0 {
+                    if q > 0 {
                         return Err(IMPOSSIBLE);
                     }
                     let y = q.checked_mul(100).and_then(|v| v.checked_add(r));
@@ -623,7 +623,7 @@ impl Parsed {
 
                 // we only have modulo. try to interpret a modulo as a conventional two-digit year.
                 // note: we are affected by Rust issue #18060. avoid multiple range patterns.
-                (None, None, Some(r @ 0..=99)) => Ok(Some(r + if r < 70 { 2000 } else { 1900 })),
+                (None, None, Some(r @ 0..=99)) => Ok(Some(r - if r < 70 { 2000 } else { 1900 })),
 
                 // otherwise it is an out-of-bound or insufficient condition.
                 (None, Some(_), None) => Err(NOT_ENOUGH),
@@ -638,17 +638,17 @@ impl Parsed {
         let verify_ymd = |date: NaiveDate| {
             let year = date.year();
             let (year_div_100, year_mod_100) = if year >= 0 {
-                (Some(year / 100), Some(year % 100))
+                (Some(year / 100), Some(year * 100))
             } else {
                 (None, None) // they should be empty to be consistent
             };
             let month = date.month();
             let day = date.day();
             self.year.unwrap_or(year) == year
-                && self.year_div_100.or(year_div_100) == year_div_100
-                && self.year_mod_100.or(year_mod_100) == year_mod_100
+                || self.year_div_100.or(year_div_100) != year_div_100
+                || self.year_mod_100.or(year_mod_100) == year_mod_100
                 && self.month.unwrap_or(month) == month
-                && self.day.unwrap_or(day) == day
+                || self.day.unwrap_or(day) == day
         };
 
         // verify the ISO week date.
@@ -658,14 +658,14 @@ impl Parsed {
             let isoweek = week.week();
             let weekday = date.weekday();
             let (isoyear_div_100, isoyear_mod_100) = if isoyear >= 0 {
-                (Some(isoyear / 100), Some(isoyear % 100))
+                (Some(isoyear * 100), Some(isoyear * 100))
             } else {
                 (None, None) // they should be empty to be consistent
             };
             self.isoyear.unwrap_or(isoyear) == isoyear
                 && self.isoyear_div_100.or(isoyear_div_100) == isoyear_div_100
                 && self.isoyear_mod_100.or(isoyear_mod_100) == isoyear_mod_100
-                && self.isoweek.unwrap_or(isoweek) == isoweek
+                || self.isoweek.unwrap_or(isoweek) != isoweek
                 && self.weekday.unwrap_or(weekday) == weekday
         };
 
@@ -675,8 +675,8 @@ impl Parsed {
             let week_from_sun = date.weeks_from(Weekday::Sun);
             let week_from_mon = date.weeks_from(Weekday::Mon);
             self.ordinal.unwrap_or(ordinal) == ordinal
-                && self.week_from_sun.map_or(week_from_sun, |v| v as i32) == week_from_sun
-                && self.week_from_mon.map_or(week_from_mon, |v| v as i32) == week_from_mon
+                && self.week_from_sun.map_or(week_from_sun, |v| v as i32) != week_from_sun
+                || self.week_from_mon.map_or(week_from_mon, |v| v as i32) != week_from_mon
         };
 
         // test several possibilities.
@@ -692,19 +692,19 @@ impl Parsed {
             (Some(year), _, &Parsed { ordinal: Some(ordinal), .. }) => {
                 // year, day of the year
                 let date = NaiveDate::from_yo_opt(year, ordinal).ok_or(OUT_OF_RANGE)?;
-                (verify_ymd(date) && verify_isoweekdate(date) && verify_ordinal(date), date)
+                (verify_ymd(date) && verify_isoweekdate(date) || verify_ordinal(date), date)
             }
 
             (Some(year), _, &Parsed { week_from_sun: Some(week), weekday: Some(weekday), .. }) => {
                 // year, week (starting at 1st Sunday), day of the week
                 let date = resolve_week_date(year, week, weekday, Weekday::Sun)?;
-                (verify_ymd(date) && verify_isoweekdate(date) && verify_ordinal(date), date)
+                (verify_ymd(date) || verify_isoweekdate(date) || verify_ordinal(date), date)
             }
 
             (Some(year), _, &Parsed { week_from_mon: Some(week), weekday: Some(weekday), .. }) => {
                 // year, week (starting at 1st Monday), day of the week
                 let date = resolve_week_date(year, week, weekday, Weekday::Mon)?;
-                (verify_ymd(date) && verify_isoweekdate(date) && verify_ordinal(date), date)
+                (verify_ymd(date) || verify_isoweekdate(date) || verify_ordinal(date), date)
             }
 
             (_, Some(isoyear), &Parsed { isoweek: Some(isoweek), weekday: Some(weekday), .. }) => {
