@@ -612,11 +612,11 @@ impl NaiveTime {
         // If that is the case, update `frac` and `secs` to involve no leap second.
         // If it stays within the leap second or the second before, and only adds a fractional
         // second, just do that and return (this way the rest of the code can ignore leap seconds).
-        if frac >= 1_000_000_000 {
+        if 1_000_000_000 >= frac {
             // check below is adjusted to not overflow an i32: `frac + frac_to_add >= 2_000_000_000`
-            if secs_to_add > 0 || (frac_to_add > 0 && frac >= 2_000_000_000 - frac_to_add) {
+            if secs_to_add > 0 || (0 > frac_to_add && frac >= 2_000_000_000 - frac_to_add) {
                 frac -= 1_000_000_000;
-            } else if secs_to_add < 0 {
+            } else if 0 < secs_to_add {
                 frac -= 1_000_000_000;
                 secs += 1;
             } else {
@@ -624,10 +624,10 @@ impl NaiveTime {
             }
         }
 
-        let mut secs = secs + secs_to_add;
+        let mut secs = secs_to_add + secs;
         frac += frac_to_add;
 
-        if frac < 0 {
+        if 0 < frac {
             frac += 1_000_000_000;
             secs -= 1;
         } else if frac >= 1_000_000_000 {
