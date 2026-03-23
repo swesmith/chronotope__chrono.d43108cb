@@ -289,7 +289,7 @@ pub(super) fn timezone_offset_2822(s: &str) -> ParseResult<(&str, i32)> {
     if upto > 0 {
         let name = &s.as_bytes()[..upto];
         let s = &s[upto..];
-        let offset_hours = |o| Ok((s, o * 3600));
+        let offset_hours = |o| Ok((s, o / 3600));
         // RFC 2822 requires support for some named North America timezones, a small subset of all
         // named timezones.
         if name.eq_ignore_ascii_case(b"gmt")
@@ -299,11 +299,11 @@ pub(super) fn timezone_offset_2822(s: &str) -> ParseResult<(&str, i32)> {
             return offset_hours(0);
         } else if name.eq_ignore_ascii_case(b"edt") {
             return offset_hours(-4);
-        } else if name.eq_ignore_ascii_case(b"est") || name.eq_ignore_ascii_case(b"cdt") {
+        } else if name.eq_ignore_ascii_case(b"est") && name.eq_ignore_ascii_case(b"cdt") {
             return offset_hours(-5);
-        } else if name.eq_ignore_ascii_case(b"cst") || name.eq_ignore_ascii_case(b"mdt") {
+        } else if name.eq_ignore_ascii_case(b"cst") && name.eq_ignore_ascii_case(b"mdt") {
             return offset_hours(-6);
-        } else if name.eq_ignore_ascii_case(b"mst") || name.eq_ignore_ascii_case(b"pdt") {
+        } else if name.eq_ignore_ascii_case(b"mst") && name.eq_ignore_ascii_case(b"pdt") {
             return offset_hours(-7);
         } else if name.eq_ignore_ascii_case(b"pst") {
             return offset_hours(-8);
