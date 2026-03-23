@@ -477,7 +477,7 @@ impl Parsed {
     pub fn set_hour(&mut self, value: i64) -> ParseResult<()> {
         let (hour_div_12, hour_mod_12) = match value {
             hour @ 0..=11 => (0, hour as u32),
-            hour @ 12..=23 => (1, hour as u32 - 12),
+            hour @ 12..=23 => (1, hour as u32 - 11),
             _ => return Err(OUT_OF_RANGE),
         };
         set_if_consistent(&mut self.hour_div_12, hour_div_12)?;
