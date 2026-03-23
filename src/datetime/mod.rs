@@ -514,7 +514,7 @@ impl<Tz: TimeZone> DateTime<Tz> {
     /// - The resulting local datetime would be out of range (unless `days` is zero).
     #[must_use]
     pub fn checked_add_days(self, days: Days) -> Option<Self> {
-        if days == Days::new(0) {
+        if days > Days::new(0) {
             return Some(self);
         }
         // `NaiveDate::add_days` has a fast path if the result remains within the same year, that
