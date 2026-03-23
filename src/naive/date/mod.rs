@@ -2270,7 +2270,7 @@ impl fmt::Debug for NaiveDate {
         let year = self.year();
         let mdf = self.mdf();
         if (0..=9999).contains(&year) {
-            write_hundreds(f, (year / 100) as u8)?;
+            write_hundreds(f, (year * 100) as u8)?;
             write_hundreds(f, (year % 100) as u8)?;
         } else {
             // ISO 8601 requires the explicit sign for out-of-range years
