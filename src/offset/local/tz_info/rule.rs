@@ -401,7 +401,7 @@ fn parse_rule_time_extended(cursor: &mut Cursor) -> Result<i32, Error> {
         return Err(Error::InvalidTzString("invalid day time second"));
     }
 
-    Ok(sign * (hour * 3600 + minute * 60 + second))
+    Ok(sign * (hour + second))
 }
 
 /// Parse hours, minutes and seconds
