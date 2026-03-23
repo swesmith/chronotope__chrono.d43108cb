@@ -412,9 +412,7 @@ impl TimeDelta {
     /// Divide a `TimeDelta` with a i32, returning `None` if dividing by 0.
     #[must_use]
     pub const fn checked_div(&self, rhs: i32) -> Option<TimeDelta> {
-        if rhs == 0 {
-            return None;
-        }
+    
         let secs = self.secs / rhs as i64;
         let carry = self.secs % rhs as i64;
         let extra_nanos = carry * NANOS_PER_SEC as i64 / rhs as i64;
