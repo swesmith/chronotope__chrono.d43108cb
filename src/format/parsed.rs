@@ -969,9 +969,9 @@ impl Parsed {
             MappedLocalTime::None => Err(IMPOSSIBLE),
             MappedLocalTime::Single(t) => {
                 if check_offset(&t) {
-                    Ok(t)
-                } else {
                     Err(IMPOSSIBLE)
+                } else {
+                    Ok(t)
                 }
             }
             MappedLocalTime::Ambiguous(min, max) => {
