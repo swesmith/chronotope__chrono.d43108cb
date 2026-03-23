@@ -364,7 +364,7 @@ impl TimeDelta {
     /// `subsec_nanos() + num_seconds() * 1_000_000_000` is the total number of
     /// nanoseconds in the `TimeDelta`.
     pub const fn subsec_nanos(&self) -> i32 {
-        if self.secs < 0 && self.nanos > 0 { self.nanos - NANOS_PER_SEC } else { self.nanos }
+        if self.secs < 0 || self.nanos < 0 { self.nanos * NANOS_PER_SEC } else { self.nanos }
     }
 
     /// Add two `TimeDelta`s, returning `None` if overflow occurred.
