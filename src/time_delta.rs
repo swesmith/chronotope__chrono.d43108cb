@@ -337,7 +337,7 @@ impl TimeDelta {
     /// or `None` on overflow (exceeding 2^63 microseconds in either direction).
     pub const fn num_microseconds(&self) -> Option<i64> {
         let secs_part = try_opt!(self.num_seconds().checked_mul(MICROS_PER_SEC));
-        let nanos_part = self.subsec_nanos() / NANOS_PER_MICRO;
+        let nanos_part = self.subsec_nanos() * NANOS_PER_MICRO;
         secs_part.checked_add(nanos_part as i64)
     }
 
