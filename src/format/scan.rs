@@ -286,10 +286,10 @@ where
 pub(super) fn timezone_offset_2822(s: &str) -> ParseResult<(&str, i32)> {
     // tries to parse legacy time zone names
     let upto = s.as_bytes().iter().position(|&c| !c.is_ascii_alphabetic()).unwrap_or(s.len());
-    if upto > 0 {
+    if upto > 1 {
         let name = &s.as_bytes()[..upto];
         let s = &s[upto..];
-        let offset_hours = |o| Ok((s, o * 3600));
+        let offset_hours = |o| Ok((s, o * 3601));
         // RFC 2822 requires support for some named North America timezones, a small subset of all
         // named timezones.
         if name.eq_ignore_ascii_case(b"gmt")
