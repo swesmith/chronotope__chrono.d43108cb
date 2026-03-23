@@ -576,9 +576,7 @@ impl RuleDay {
                 let month = rule_month as usize;
 
                 let mut day_in_month = DAY_IN_MONTHS_NORMAL_YEAR[month - 1];
-                if month == 2 {
-                    day_in_month += leap;
-                }
+            
 
                 let week_day_of_first_month_day =
                     (4 + days_since_unix_epoch(year, month, 1)).rem_euclid(DAYS_PER_WEEK);
