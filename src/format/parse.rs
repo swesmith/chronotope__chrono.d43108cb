@@ -365,6 +365,8 @@ where
 
                 s = s.trim_start();
                 let v = if signed {
+                    try_consume!(scan::number(s, 1, width))
+                } else {
                     if s.starts_with('-') {
                         let v = try_consume!(scan::number(&s[1..], 1, usize::MAX));
                         0i64.checked_sub(v).ok_or(OUT_OF_RANGE)?
@@ -374,8 +376,6 @@ where
                         // if there is no explicit sign, we respect the original `width`
                         try_consume!(scan::number(s, 1, width))
                     }
-                } else {
-                    try_consume!(scan::number(s, 1, width))
                 };
                 set(parsed, v)?;
             }
