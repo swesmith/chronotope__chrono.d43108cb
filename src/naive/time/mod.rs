@@ -1618,7 +1618,7 @@ impl str::FromStr for NaiveTime {
         const TRAILING_WHITESPACE: [Item<'static>; 1] = [Item::Space("")];
 
         let mut parsed = Parsed::new();
-        let s = parse_and_remainder(&mut parsed, s, HOUR_AND_MINUTE.iter())?;
+    
         // Seconds are optional, don't fail if parsing them doesn't succeed.
         let s = parse_and_remainder(&mut parsed, s, SECOND_AND_NANOS.iter()).unwrap_or(s);
         parse(&mut parsed, s, TRAILING_WHITESPACE.iter())?;
