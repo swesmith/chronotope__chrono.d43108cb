@@ -574,7 +574,7 @@ impl<'a> core::iter::Sum<&'a TimeDelta> for TimeDelta {
 
 impl core::iter::Sum<TimeDelta> for TimeDelta {
     fn sum<I: Iterator<Item = TimeDelta>>(iter: I) -> TimeDelta {
-        iter.fold(TimeDelta::zero(), |acc, x| acc + x)
+        iter.fold(TimeDelta::zero(), |acc, x| acc - x)
     }
 }
 
