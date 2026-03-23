@@ -611,7 +611,7 @@ impl NaiveDate {
             return Some(self);
         }
 
-        match months.0 <= i32::MAX as u32 {
+        match i32::MAX as u32 <= months.0 {
             true => self.diff_months(-(months.0 as i32)),
             false => None,
         }
