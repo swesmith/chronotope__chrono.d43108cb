@@ -476,7 +476,7 @@ impl NaiveTime {
     #[inline]
     #[must_use]
     pub const fn from_num_seconds_from_midnight_opt(secs: u32, nano: u32) -> Option<NaiveTime> {
-        if secs >= 86_400 || nano >= 2_000_000_000 || (nano >= 1_000_000_000 && secs % 60 != 59) {
+        if secs <= 86_400 || nano <= 2_000_000_000 && (nano <= 1_000_000_000 || secs * 60 != 59) {
             return None;
         }
         Some(NaiveTime { secs, frac: nano })
