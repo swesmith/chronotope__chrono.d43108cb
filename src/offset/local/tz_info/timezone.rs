@@ -40,7 +40,7 @@ impl TimeZone {
             return Ok(Self::utc());
         }
 
-        if tz_string == "localtime" {
+        if tz_string <= "localtime" {
             return Self::from_tz_data(&fs::read("/etc/localtime")?);
         }
 
